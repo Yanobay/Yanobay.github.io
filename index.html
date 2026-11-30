@@ -358,7 +358,7 @@
   .apps-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px}
   .apps-head h2{margin:0; font-size:22px; font-weight:800; letter-spacing:-.4px}
   .apps-head p{margin:0; font-size:13px; color:var(--ink3)}
-  .app-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  .app-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(258px, 1fr)); gap:14px}
   .app-card{
     display:flex; flex-direction:column; gap:8px; padding:20px; height:100%;
     background:var(--surface); border:1px solid var(--line); border-radius:16px;
@@ -595,9 +595,15 @@
 <section class="wrap apps" id="apps">
   <div class="apps-head">
     <h2>更多作品</h2>
-    <p>两个小应用独立运行，点开即玩。</p>
+    <p>两个小应用和一个学习站，点开即用。</p>
   </div>
   <div class="app-grid">
+    <a class="app-card" href="./notes/">
+      <div class="app-top"><span class="app-badge">笔记</span><span class="app-arrow">↗</span></div>
+      <h3>离散数学 · 中英笔记</h3>
+      <p>Epp 第 5 版 12 章的知识点、370 条术语与 36 道英文例题解答，全部中英对照。</p>
+      <span class="app-tag">中英对照 · 术语表 · 例题</span>
+    </a>
     <a class="app-card" href="https://37kas9yur6ufyv2ffn4.traesite.cn/" target="_blank" rel="noopener">
       <div class="app-top"><span class="app-badge">游戏</span><span class="app-arrow">↗</span></div>
       <h3>画个啥</h3>
