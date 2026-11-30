@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离散数学 · Discrete Mathematics | Yanobay</title>
+<meta name="description" content="Susanna S. Epp《Discrete Mathematics with Applications》第 5 版中英对照知识点、术语表与英文例题解答。">
+<meta name="author" content="Yanobay">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='serif'%3E%E2%88%80%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+    --bg:#f5f6fb; --surface:#fff; --surface2:#eef1f8;
+    --ink:#101427; --ink2:#4a5170; --ink3:#8b91ab;
+    --line:#e4e8f3; --brand:#4f46e5; --brand2:#7c3aed; --teal:#0d9488;
+    --shadow:0 1px 2px rgba(16,20,39,.04), 0 14px 34px -20px rgba(16,20,39,.45);
+    --hl:rgba(79,70,229,.09);
+  }
+  [data-theme="dark"]{
+    --bg:#0a0d16; --surface:#121726; --surface2:#171d30;
+    --ink:#eef1fb; --ink2:#a6aecb; --ink3:#6b7492;
+    --line:#232a40; --brand:#8b8cff; --brand2:#c084fc; --teal:#2dd4bf;
+    --shadow:0 1px 2px rgba(0,0,0,.35), 0 20px 44px -24px rgba(0,0,0,.95);
+    --hl:rgba(139,140,255,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+  a{color:inherit}
+  .top{
+    position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;
+    padding:12px 20px;background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+  }
+  .back{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink2);border:1px solid var(--line);padding:6px 12px;border-radius:9px;background:var(--surface);transition:.18s}
+  .back:hover{color:var(--brand);border-color:var(--brand)}
+  .brand{font-size:13.5px;font-weight:700;letter-spacing:-.1px}
+  .brand span{color:var(--ink3);font-weight:500}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;font-size:15px;display:grid;place-items:center;transition:.18s}
+  .icon-btn:hover{color:var(--brand);border-color:var(--brand)}
+  main{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+  .hero{padding:46px 0 26px;border-bottom:1px solid var(--line)}
+  .hero h1{font-family:var(--serif);font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-1px;font-weight:600}
+  .hero h1 em{font-style:italic;color:var(--brand)}
+  .hero p{margin:0;color:var(--ink2);font-size:14px;max-width:640px}
+  .stats{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap}
+  .stat b{display:block;font-family:var(--serif);font-size:24px;color:var(--brand);line-height:1.2}
+  .stat span{font-size:12px;color:var(--ink3)}
+  .tabs{display:flex;gap:6px;margin:26px 0 0;background:var(--surface2);padding:5px;border-radius:12px;width:max-content;max-width:100%;overflow-x:auto}
+  .tab{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);padding:8px 16px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:.18s}
+  .tab.active{background:var(--surface);color:var(--brand);box-shadow:var(--shadow)}
+  .search{margin:18px 0 12px;position:relative}
+  .search input{
+    width:100%;padding:12px 16px 12px 40px;font:inherit;font-size:14px;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;outline:none;transition:.18s;
+  }
+  .search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--hl)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.45}
+  .search[hidden]{display:none!important}
+  .term-search{margin:14px 0 4px}
+  .term-search input{padding-right:96px;border-style:dashed}
+  .term-search input:focus{border-style:solid}
+  .tq-count{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    font-size:11.5px;font-weight:600;color:var(--ink3);pointer-events:none;
+  }
+  .filters{display:flex;gap:7px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+    font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.18s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand)}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow);transition:.18s;
+  }
+  .card:hover{border-color:color-mix(in srgb, var(--brand) 35%, var(--line))}
+  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .sec-no{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--brand);background:var(--hl);border-radius:7px;padding:2px 9px}
+  .sec-en{font-size:12px;color:var(--ink3)}
+  .en{font-family:var(--serif);font-size:15.5px;line-height:1.62;color:var(--ink);margin:0 0 9px}
+  .zh{font-size:14px;line-height:1.75;color:var(--ink2);margin:0;padding-left:12px;border-left:2px solid var(--line)}
+  .zh b{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%, var(--hl) 62%);padding:0 2px}
+  .term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:10px}
+  .term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;transition:.18s}
+  .term:hover{border-color:var(--brand);transform:translateY(-1px)}
+  .term-en{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:2px}
+  .term-zh{font-size:13px;color:var(--ink2)}
+  .term-c{margin-top:7px;font-size:11px;color:var(--ink3)}
+  .ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden}
+  .ex summary{cursor:pointer;padding:18px 22px;list-style:none;display:flex;gap:12px;align-items:flex-start}
+  .ex summary::-webkit-details-marker{display:none}
+  .ex summary::after{content:"+";margin-left:auto;color:var(--ink3);font-size:19px;line-height:1}
+  .ex[open] summary::after{content:"–"}
+  .ex-title{font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.45}
+  .ex-body{padding:0 22px 20px;border-top:1px solid var(--line);padding-top:16px}
+  .label{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--ink3);text-transform:uppercase;margin:0 0 7px}
+  .q{font-family:var(--serif);font-size:14.5px;line-height:1.65;margin:0 0 16px}
+  .steps{margin:0;padding-left:20px;font-size:14px;line-height:1.8}
+  .steps li{margin-bottom:7px}
+  .steps code,.q code{font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;font-size:.93em;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .hint{margin-top:14px;font-size:12.5px;color:var(--ink2);background:var(--surface2);border-radius:9px;padding:10px 12px;line-height:1.7}
+  .empty{text-align:center;color:var(--ink3);font-size:13.5px;padding:60px 0}
+  /* 易错点 */
+  .mis{background:var(--surface);border:1px solid var(--line);border-left:3px solid #e11d48;border-radius:14px;padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .mis .en{font-size:14.5px;margin-bottom:7px}
+  .mis .zh{font-size:13.5px}
+  .mis .m-tag{display:inline-block;font-size:11px;font-weight:700;color:#e11d48;border:1px solid rgba(225,29,72,.3);border-radius:999px;padding:2px 9px;margin-bottom:9px}
+  /* 主题筛选 */
+  .theme-row{display:flex;gap:7px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
+  .theme-row::-webkit-scrollbar{display:none}
+  .chip.theme{background:var(--surface2);border-style:dashed}
+  .chip.theme.on{background:var(--teal);border-color:var(--teal);border-style:solid;color:#fff}
+  /* 同型练习 */
+  .practice{margin-top:15px;border:1px dashed var(--line);border-radius:11px;padding:13px 15px;background:var(--surface2)}
+  .practice .p-q{font-family:var(--serif);font-size:13.5px;line-height:1.65;margin:0 0 8px}
+  .practice details summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--brand);list-style:none}
+  .practice details summary::-webkit-details-marker{display:none}
+  .practice .p-a{font-size:13px;line-height:1.7;color:var(--ink2);margin:8px 0 0}
+  footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;font-size:12px;color:var(--ink3)}
+  footer a{color:var(--brand);text-decoration:none}
+  @media (max-width:640px){
+    main{padding:0 14px 60px}
+    .hero{padding:32px 0 20px}
+    .stats{gap:18px}
+    .card{padding:16px 16px;border-radius:14px}
+    .ex summary{padding:15px 16px}
+    .ex-body{padding:14px 16px 16px}
+    .term-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="back" href="index.html">← Yanobay</a>
+  <div class="brand">离散数学 <span>· Discrete Mathematics</span></div>
+  <div class="top-right">
+    <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Discrete Mathematics <em>with Applications</em></h1>
+    <p>Susanna S. Epp · Fifth Edition · 按教材 12 章 70 节整理的中英对照知识点、术语表与英文例题解答。</p>
+    <div class="stats">
+      <div class="stat"><b id="nPoints">0</b><span>知识点 Key points</span></div>
+      <div class="stat"><b id="nMis">0</b><span>易错点 Pitfalls</span></div>
+      <div class="stat"><b id="nTerms">0</b><span>术语 Terms</span></div>
+      <div class="stat"><b id="nEx">0</b><span>例题 Worked examples</span></div>
+      <div class="stat"><b>12</b><span>章 Chapters</span></div>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-view="points">知识点</button>
+    <button class="tab" data-view="mistakes">易错点</button>
+    <button class="tab" data-view="terms">术语表</button>
+    <button class="tab" data-view="examples">例题与解法</button>
+  </div>
+
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="搜索知识点、术语或例题，支持中英文…" autocomplete="off">
+  </div>
+
+  <div class="search term-search" id="termSearch" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="tq" type="search" placeholder="在术语表中搜索，中英文均可，例如 subset / 子集…" autocomplete="off">
+    <span class="tq-count" id="tqCount"></span>
+  </div>
+
+  <div class="filters" id="chFilters"></div>
+  <section id="view"></section>
+</main>
+
+<footer>
+  Made by <a href="index.html">Yanobay</a> · 内容整理自 Epp《Discrete Mathematics with Applications》第 5 版
+</footer>
+
+<script>
+/* ============================================================
+   章节
+   ============================================================ */
+const CHAPTERS = [
+  {id:1,  en:"Speaking Mathematically", zh:"用数学语言表达"},
+  {id:2,  en:"The Logic of Compound Statements", zh:"复合命题逻辑"},
+  {id:3,  en:"The Logic of Quantified Statements", zh:"量化命题逻辑"},
+  {id:4,  en:"Elementary Number Theory and Methods of Proof", zh:"初等数论与证明方法"},
+  {id:5,  en:"Sequences, Mathematical Induction, and Recursion", zh:"序列、数学归纳与递归"},
+  {id:6,  en:"Set Theory", zh:"集合论"},
+  {id:7,  en:"Properties of Functions", zh:"函数的性质"},
+  {id:8,  en:"Properties of Relations", zh:"关系的性质"},
+  {id:9,  en:"Counting and Probability", zh:"计数与概率"},
+  {id:10, en:"Theory of Graphs and Trees", zh:"图与树的理论"},
+  {id:11, en:"Analysis of Algorithm Efficiency", zh:"算法效率分析"},
+  {id:12, en:"Regular Expressions and Finite-State Automata", zh:"正则表达式与有限状态自动机"}
+];
+
+/* ============================================================
+   知识点：每节一条，中英对照
+   ============================================================ */
+const POINTS = [
+  /* Ch1 */
+  {c:1, s:"1.1", en:"A variable is a symbol standing for a value; a universal statement asserts a property for all elements of a set, while an existential statement asserts it for at least one.", zh:"<b>变量</b>是代表某个值的符号；<b>全称命题</b>断言集合中所有元素都具有某性质，<b>存在命题</b>只断言至少有一个元素具有该性质。"},
+  {c:1, s:"1.1", en:"A counterexample is a single element for which a universal statement is false, and it is enough to disprove that statement.", zh:"<b>反例</b>是使全称命题为假的一个元素；只要找到一个反例，就足以<b>否证</b>该全称命题。"},
+  {c:1, s:"1.2", en:"Sets are written in roster notation {1,2,3} or set-builder notation {x ∈ S | P(x)}; A ⊆ B means every element of A is in B.", zh:"集合可用<b>列举法</b> {1,2,3} 或<b>描述法</b> {x ∈ S | P(x)} 表示；A ⊆ B 表示 A 的每个元素都属于 B，即 A 是 B 的<b>子集</b>。"},
+  {c:1, s:"1.2", en:"A is a proper subset of B when A ⊆ B and B contains at least one element not in A; the empty set ∅ is a subset of every set.", zh:"若 A ⊆ B 且 B 中至少有一个元素不属于 A，则 A 是 B 的<b>真子集</b>；<b>空集</b> ∅ 是任何集合的子集。"},
+  {c:1, s:"1.3", en:"A relation from A to B is any subset of A × B; a function is a relation in which every element of A has exactly one image in B.", zh:"从 A 到 B 的<b>关系</b>是笛卡尔积 A × B 的任意子集；<b>函数</b>是特殊关系，要求 A 中每个元素在 B 中恰有一个像。"},
+  {c:1, s:"1.4", en:"A graph consists of a set of vertices and a set of edges; a loop joins a vertex to itself, and parallel edges join the same pair of vertices.", zh:"<b>图</b>由<b>顶点</b>集与<b>边</b>集组成；<b>自环</b>连接顶点与自身，<b>平行边</b>连接同一对顶点。"},
+
+  /* Ch2 */
+  {c:2, s:"2.1", en:"A statement is a sentence that is true or false but not both; compound statements are built with ¬, ∧, ∨ and evaluated by truth tables.", zh:"<b>命题</b>是或真或假、不能既真又假的陈述句；<b>复合命题</b>由 ¬（非）、∧（且）、∨（或）构成，用<b>真值表</b>求值。"},
+  {c:2, s:"2.1", en:"Two statements are logically equivalent (≡) if they have identical truth values in every row; a tautology is always true, a contradiction always false.", zh:"若两个命题在所有真值赋值下真值相同，则它们<b>逻辑等价</b>（≡）；<b>重言式</b>恒真，<b>矛盾式</b>恒假。"},
+  {c:2, s:"2.1", en:"De Morgan's laws: ¬(p ∧ q) ≡ ¬p ∨ ¬q and ¬(p ∨ q) ≡ ¬p ∧ ¬q.", zh:"<b>德摩根律</b>：¬(p ∧ q) ≡ ¬p ∨ ¬q，¬(p ∨ q) ≡ ¬p ∧ ¬q，即否定「且」变「或」、否定「或」变「且」。"},
+  {c:2, s:"2.2", en:"For p → q, the converse is q → p, the inverse is ¬p → ¬q, and the contrapositive is ¬q → ¬p; only the contrapositive is always equivalent to p → q.", zh:"对蕴含式 p → q，<b>逆命题</b>是 q → p，<b>否命题</b>是 ¬p → ¬q，<b>逆否命题</b>是 ¬q → ¬p；只有逆否命题与原命题恒等价。"},
+  {c:2, s:"2.2", en:"“p only if q” means p → q; “p if q” means q → p; q is necessary for p and p is sufficient for q.", zh:"「p 仅当 q」即 p → q；「p 如果 q」即 q → p；q 是 p 的<b>必要条件</b>，p 是 q 的<b>充分条件</b>。"},
+  {c:2, s:"2.3", en:"An argument is valid if whenever all premises are true the conclusion must be true; modus ponens and modus tollens are the two basic valid forms.", zh:"若前提全真时结论必真，则<b>论证有效</b>；<b>肯定前件式</b>（p→q, p ⊢ q）与<b>否定后件式</b>（p→q, ¬q ⊢ ¬p）是两个基本有效形式。"},
+  {c:2, s:"2.4", en:"Digital logic circuits realize compound statements with AND, OR and NOT gates; two circuits are equivalent when they compute the same output for every input.", zh:"<b>数字逻辑电路</b>用与门、或门、非门实现复合命题；对每组输入输出相同，两个电路即<b>等价</b>。"},
+  {c:2, s:"2.5", en:"Binary addition and two's complement representation let computers perform subtraction as addition of a negative number.", zh:"<b>二进制加法</b>与<b>补码</b>表示使计算机能把减法转化为加上一个负数来完成。"},
+
+  /* Ch3 */
+  {c:3, s:"3.1", en:"A predicate is a sentence with variables; substituting values from the domain turns it into a statement.", zh:"<b>谓词</b>是含变量的语句；用<b>论域</b>中的值代入后，它才成为可判真假的命题。"},
+  {c:3, s:"3.1", en:"∀x P(x) is true when P(x) holds for every x in the domain; ∃x P(x) is true when it holds for at least one x.", zh:"∀x P(x) 在论域中每个 x 都使 P(x) 成立时为真；∃x P(x) 在至少一个 x 使其成立时为真。"},
+  {c:3, s:"3.2", en:"Negation rules: ¬∀x P(x) ≡ ∃x ¬P(x) and ¬∃x P(x) ≡ ∀x ¬P(x).", zh:"<b>否定规则</b>：¬∀x P(x) ≡ ∃x ¬P(x)，¬∃x P(x) ≡ ∀x ¬P(x)；否定时量词要翻转。"},
+  {c:3, s:"3.2", en:"A universal conditional ∀x, if P(x) then Q(x) is vacuously true when P(x) is false for every x in the domain.", zh:"全称条件命题 ∀x (P(x) → Q(x)) 在论域中没有任何元素满足 P(x) 时<b>空真</b>。"},
+  {c:3, s:"3.3", en:"With multiple quantifiers the order matters: ∀x ∃y R(x,y) generally differs from ∃y ∀x R(x,y).", zh:"含<b>多重量词</b>时顺序很重要：∀x ∃y R(x,y) 与 ∃y ∀x R(x,y) 一般不等价，前者 y 可随 x 变，后者 y 必须统一。"},
+  {c:3, s:"3.4", en:"Universal modus ponens: ∀x (P(x) → Q(x)) and P(a) imply Q(a); universal modus tollens uses ¬Q(a) to infer ¬P(a).", zh:"<b>全称肯定前件式</b>：∀x (P(x) → Q(x)) 与 P(a) 推出 Q(a)；<b>全称否定后件式</b>由 ¬Q(a) 推出 ¬P(a)。"},
+
+  /* Ch4 */
+  {c:4, s:"4.1", en:"An integer n is even if n = 2k and odd if n = 2k + 1 for some integer k; direct proof derives the conclusion from definitions and known facts.", zh:"整数 n 若能写成 n = 2k 则为<b>偶数</b>，能写成 n = 2k + 1 则为<b>奇数</b>；<b>直接证明</b>从定义和已知结论出发推导出目标。"},
+  {c:4, s:"4.2", en:"Good proof writing states the method, defines new variables, uses “if … then” reasoning explicitly, and ends by restating what was proved.", zh:"规范的<b>证明写作</b>要说明方法、引入并定义新变量、明确使用「若…则…」推理，并在结尾重述所证结论。"},
+  {c:4, s:"4.3", en:"A real number is rational if it equals a/b for integers a and b with b ≠ 0; the sum and product of rationals are rational.", zh:"实数若能写成 a/b（a、b 为整数，b ≠ 0）则为<b>有理数</b>；有理数的和与积仍为有理数。"},
+  {c:4, s:"4.4", en:"d divides n, written d | n, if n = dk for some integer k; an integer p > 1 is prime when its only positive divisors are 1 and p.", zh:"若存在整数 k 使 n = dk，则 <b>d 整除 n</b>，记作 d | n；大于 1 且正因数只有 1 和自身的整数为<b>质数</b>。"},
+  {c:4, s:"4.5", en:"The quotient-remainder theorem: for integers a and d > 0 there exist unique q and r with a = dq + r and 0 ≤ r < d.", zh:"<b>商余定理</b>：对整数 a 与 d > 0，存在唯一的商 q 与余数 r，使 a = dq + r 且 0 ≤ r < d。"},
+  {c:4, s:"4.6", en:"The floor ⌊x⌋ is the greatest integer ≤ x, and the ceiling ⌈x⌉ is the least integer ≥ x.", zh:"<b>下取整</b> ⌊x⌋ 是不超过 x 的最大整数，<b>上取整</b> ⌈x⌉ 是不小于 x 的最小整数。"},
+  {c:4, s:"4.7", en:"Proof by contradiction assumes the negation and derives a falsehood; proof by contraposition proves ¬q → ¬p instead of p → q.", zh:"<b>反证法</b>假设命题的否定并导出矛盾；<b>逆否证法</b>改为证明 ¬q → ¬p，从而证明 p → q。"},
+  {c:4, s:"4.8", en:"Classical results: √2 is irrational, and there are infinitely many primes, both proved by contradiction.", zh:"经典结论：<b>√2 是无理数</b>，且<b>质数有无穷多个</b>，二者都用反证法证明。"},
+  {c:4, s:"4.9", en:"The handshake theorem: in any graph the sum of all degrees equals twice the number of edges, so the number of odd-degree vertices is even.", zh:"<b>握手定理</b>：任何图中所有顶点度数之和等于边数的两倍，因此<b>奇度顶点</b>的个数必为偶数。"},
+  {c:4, s:"4.10", en:"The Euclidean algorithm repeatedly applies the quotient-remainder theorem to compute gcd(a, b) efficiently.", zh:"<b>欧几里得算法</b>反复使用商余定理求最大公约数 gcd(a, b)，效率远高于试除法。"},
+
+  /* Ch5 */
+  {c:5, s:"5.1", en:"A sequence is a list a₁, a₂, a₃, … given by an explicit formula or a recurrence; Σ and Π denote sums and products.", zh:"<b>序列</b> a₁, a₂, a₃… 可由<b>通项公式</b>或递推式给出；Σ 与 Π 分别表示求和与求积。"},
+  {c:5, s:"5.2", en:"Mathematical induction proves ∀n ≥ n₀ P(n) by a base case and an inductive step: assume P(k) and prove P(k+1).", zh:"<b>数学归纳法</b>用<b>基础步</b>与<b>归纳步</b>证明 ∀n ≥ n₀ P(n)：假设 P(k) 成立，推出 P(k+1) 成立。"},
+  {c:5, s:"5.3", en:"Induction also handles divisibility claims, inequalities and geometric sums, not only equalities.", zh:"归纳法同样适用于<b>整除性</b>命题、<b>不等式</b>与几何级数求和，不只用于等式。"},
+  {c:5, s:"5.4", en:"Strong induction assumes P(n₀), …, P(k) to prove P(k+1); it is equivalent to the well-ordering principle for the integers.", zh:"<b>强归纳法</b>假设 P(n₀) 到 P(k) 全部成立来证明 P(k+1)；它与整数上的<b>良序原理</b>等价。"},
+  {c:5, s:"5.5", en:"A loop invariant is a property true before and after each iteration; it is used to prove algorithm correctness.", zh:"<b>循环不变式</b>是在每次迭代前后都成立的性质，用于证明<b>算法正确性</b>。"},
+  {c:5, s:"5.6", en:"A sequence can be defined recursively by initial values plus a recurrence relation, e.g. aₙ = aₙ₋₁ + aₙ₋₂.", zh:"序列可用<b>递归定义</b>：给出初值加上递推关系，例如斐波那契 aₙ = aₙ₋₁ + aₙ₋₂。"},
+  {c:5, s:"5.7", en:"The method of iteration solves a recurrence by expanding successive terms until a pattern appears, then proving it by induction.", zh:"<b>迭代法</b>通过逐项展开递推式寻找规律，再用归纳法证明所得通项公式。"},
+  {c:5, s:"5.8", en:"A second-order linear homogeneous recurrence with constant coefficients is solved via its characteristic equation r² = Ar + B.", zh:"<b>二阶常系数线性齐次递推</b>用<b>特征方程</b> r² = Ar + B 求通解。"},
+  {c:5, s:"5.9", en:"Structural induction proves properties of recursively defined sets: check base objects and show each constructor preserves the property.", zh:"<b>结构归纳法</b>证明递归定义集合的性质：验证基础对象，并证明每个构造规则都保持该性质。"},
+
+  /* Ch6 */
+  {c:6, s:"6.1", en:"The element method proves set equality by showing each side is a subset of the other.", zh:"<b>元素法</b>通过证明两边互为子集来证明集合相等。"},
+  {c:6, s:"6.1", en:"The power set P(A) is the set of all subsets of A; a set with n elements has 2ⁿ subsets.", zh:"<b>幂集</b> P(A) 是 A 的所有子集构成的集合；含 n 个元素的集合有 2ⁿ 个子集。"},
+  {c:6, s:"6.2", en:"Set identities mirror logical laws: commutative, associative, distributive, identity, complement and De Morgan's laws.", zh:"<b>集合恒等式</b>与逻辑定律对应：交换律、结合律、分配律、同一律、补律与<b>德摩根律</b>。"},
+  {c:6, s:"6.3", en:"A universal set statement is disproved by one counterexample; algebraic proofs chain known identities.", zh:"全称集合命题只需一个<b>反例</b>即可否证；<b>代数证明</b>则串联已知恒等式逐步变形。"},
+  {c:6, s:"6.4", en:"Boolean algebra abstracts set operations; Russell's paradox and the halting problem show the limits of naive set theory and computation.", zh:"<b>布尔代数</b>抽象了集合运算；<b>罗素悖论</b>与<b>停机问题</b>揭示了朴素集合论与计算的边界。"},
+
+  /* Ch7 */
+  {c:7, s:"7.1", en:"A function f: A → B assigns to each x in the domain A exactly one element f(x) in the co-domain B; the range is the set of actual values.", zh:"函数 f: A → B 给<b>定义域</b> A 中每个 x 指定<b>陪域</b> B 中唯一的 f(x)；<b>值域</b>是实际取到的值的集合。"},
+  {c:7, s:"7.2", en:"f is one-to-one (injective) if f(a) = f(b) implies a = b; f is onto (surjective) if every element of B is f(x) for some x.", zh:"若 f(a) = f(b) 必有 a = b，则 f 是<b>单射</b>；若 B 中每个元素都是某个 f(x)，则 f 是<b>满射</b>；二者兼具为<b>双射</b>。"},
+  {c:7, s:"7.2", en:"A function has an inverse iff it is a bijection; the inverse swaps domain and co-domain.", zh:"函数存在<b>反函数</b>当且仅当它是双射；反函数把定义域与陪域互换。"},
+  {c:7, s:"7.3", en:"Composition (g ∘ f)(x) = g(f(x)) applies f first then g; composition of injections is injective, of surjections is surjective.", zh:"<b>复合函数</b> (g ∘ f)(x) = g(f(x)) 先作用 f 再作用 g；单射的复合仍是单射，满射的复合仍是满射。"},
+  {c:7, s:"7.4", en:"Two sets have the same cardinality if a bijection exists between them; a set is countably infinite if it can be listed, and uncountable otherwise.", zh:"若两集合间存在双射，则它们<b>基数相同</b>；能与自然数一一列举的集合是<b>可数无限</b>，否则<b>不可数</b>。"},
+  {c:7, s:"7.4", en:"Cantor's diagonal argument shows the real numbers are uncountable, so not every infinite set has the same size.", zh:"<b>康托对角线法</b>证明实数集不可数，说明并非所有无限集大小相同。"},
+
+  /* Ch8 */
+  {c:8, s:"8.1", en:"A binary relation on a set A is a subset of A × A, often drawn as a directed graph or stored as a matrix.", zh:"集合 A 上的<b>二元关系</b>是 A × A 的子集，可用<b>有向图</b>或<b>矩阵</b>表示。"},
+  {c:8, s:"8.2", en:"A relation is reflexive if (a,a) ∈ R for all a, symmetric if (a,b) implies (b,a), and transitive if (a,b),(b,c) imply (a,c).", zh:"关系<b>自反</b>指所有 (a,a) ∈ R；<b>对称</b>指 (a,b) 推出 (b,a)；<b>传递</b>指 (a,b) 与 (b,c) 推出 (a,c)。"},
+  {c:8, s:"8.3", en:"An equivalence relation is reflexive, symmetric and transitive; it partitions the set into disjoint equivalence classes.", zh:"<b>等价关系</b>同时满足自反、对称、传递；它把集合划分为互不相交的<b>等价类</b>。"},
+  {c:8, s:"8.4", en:"a ≡ b (mod n) means n | (a − b); modular arithmetic supports addition, subtraction and multiplication.", zh:"<b>同余</b> a ≡ b (mod n) 表示 n | (a − b)；<b>模运算</b>支持加、减、乘，除法需乘以逆元。"},
+  {c:8, s:"8.4", en:"RSA encryption relies on modular exponentiation and the difficulty of factoring large integers.", zh:"<b>RSA 加密</b>依赖模幂运算与大整数分解的困难性。"},
+  {c:8, s:"8.5", en:"A partial order is reflexive, antisymmetric and transitive; a Hasse diagram draws it without self-loops or implied edges.", zh:"<b>偏序关系</b>满足自反、反对称、传递；<b>哈斯图</b>省略自环与可由传递性推出的边。"},
+
+  /* Ch9 */
+  {c:9, s:"9.1", en:"A sample space is the set of all outcomes; an event is a subset of it, and probability is the ratio of favourable outcomes for equally likely cases.", zh:"<b>样本空间</b>是所有可能结果的集合；<b>事件</b>是它的子集；等可能情形下概率等于有利结果数除以总数。"},
+  {c:9, s:"9.2", en:"The multiplication rule: if a process has n₁ outcomes followed by n₂ outcomes, the total is n₁ · n₂.", zh:"<b>乘法法则</b>：若一个过程分两步，分别有 n₁ 与 n₂ 种结果，则总数为 n₁ · n₂。"},
+  {c:9, s:"9.3", en:"The addition rule counts disjoint cases; for overlapping sets, P(A ∪ B) = P(A) + P(B) − P(A ∩ B).", zh:"<b>加法法则</b>用于互斥情形；集合重叠时用<b>容斥原理</b>：P(A ∪ B) = P(A) + P(B) − P(A ∩ B)。"},
+  {c:9, s:"9.4", en:"The pigeonhole principle: placing n items into m boxes with n > m forces some box to contain at least two items.", zh:"<b>抽屉原理</b>：把 n 个物品放进 m 个盒子，若 n > m，则至少有一个盒子含两个或以上物品。"},
+  {c:9, s:"9.5", en:"The number of r-element subsets of an n-element set is C(n,r) = n! / (r!(n−r)!), and C(n,r) = C(n,n−r).", zh:"n 元集合的 r 元子集数为<b>组合数</b> C(n,r) = n!/(r!(n−r)!)，且 C(n,r) = C(n,n−r)。"},
+  {c:9, s:"9.6", en:"The number of r-combinations with repetition from n types is C(n+r−1, r).", zh:"从 n 类物品中可重复地取 r 个，方法数为 C(n+r−1, r)，即<b>可重组合</b>。"},
+  {c:9, s:"9.7", en:"Pascal's formula C(n+1,r) = C(n,r−1) + C(n,r) generates the binomial coefficients in Pascal's triangle.", zh:"<b>帕斯卡公式</b> C(n+1,r) = C(n,r−1) + C(n,r) 生成帕斯卡三角中的二项式系数。"},
+  {c:9, s:"9.7", en:"The binomial theorem: (a + b)ⁿ = Σ C(n,k) aⁿ⁻ᵏ bᵏ for k = 0 … n.", zh:"<b>二项式定理</b>：(a + b)ⁿ = Σ C(n,k) aⁿ⁻ᵏ bᵏ（k 从 0 到 n）。"},
+  {c:9, s:"9.8", en:"Probability axioms: 0 ≤ P(A) ≤ 1, P(∅) = 0, P(S) = 1, and P(A ∪ B) = P(A) + P(B) for disjoint events.", zh:"<b>概率公理</b>：0 ≤ P(A) ≤ 1，P(∅) = 0，P(S) = 1；互斥事件满足 P(A ∪ B) = P(A) + P(B)。"},
+  {c:9, s:"9.9", en:"Conditional probability P(A|B) = P(A ∩ B)/P(B); A and B are independent when P(A ∩ B) = P(A)P(B).", zh:"<b>条件概率</b> P(A|B) = P(A ∩ B)/P(B)；若 P(A ∩ B) = P(A)P(B)，则 A 与 B <b>独立</b>。"},
+
+  /* Ch10 */
+  {c:10, s:"10.1", en:"A walk may repeat vertices and edges; a trail repeats no edge; a path repeats no vertex; a circuit starts and ends at the same vertex.", zh:"<b>途径</b>可重复顶点与边；<b>迹</b>不重复边；<b>路径</b>不重复顶点；<b>回路</b>起点与终点相同。"},
+  {c:10, s:"10.1", en:"A graph has an Euler circuit iff it is connected and every vertex has even degree.", zh:"图存在<b>欧拉回路</b>当且仅当它连通且每个顶点度数都是偶数。"},
+  {c:10, s:"10.2", en:"The adjacency matrix A has aᵢⱼ = 1 when an edge joins vᵢ and vⱼ; powers of A count walks of given length.", zh:"<b>邻接矩阵</b> A 中 aᵢⱼ = 1 表示 vᵢ 与 vⱼ 之间有边；A 的幂可统计指定长度的途径数。"},
+  {c:10, s:"10.3", en:"Two graphs are isomorphic if a bijection of vertices preserves all adjacency relations.", zh:"若存在保持邻接关系的顶点<b>双射</b>，则两个图<b>同构</b>。"},
+  {c:10, s:"10.4", en:"A tree is a connected acyclic graph; a tree with n vertices has exactly n − 1 edges and a unique path between any two vertices.", zh:"<b>树</b>是连通无圈图；含 n 个顶点的树恰有 n − 1 条边，任意两顶点间路径唯一。"},
+  {c:10, s:"10.5", en:"A rooted tree has a designated root; a binary tree limits each vertex to at most two children, with applications in Huffman coding.", zh:"<b>有根树</b>指定一个根；<b>二叉树</b>每个顶点至多两个孩子，可用于<b>哈夫曼编码</b>。"},
+  {c:10, s:"10.6", en:"A spanning tree of a connected graph contains all vertices with the minimum edges; Dijkstra's algorithm finds shortest paths by greedy relaxation.", zh:"连通图的<b>生成树</b>包含全部顶点且边数最少；<b>Dijkstra 算法</b>用贪心松弛求单源最短路。"},
+
+  /* Ch11 */
+  {c:11, s:"11.1", en:"Real-valued functions of a real variable are compared by growth; graphs translate between algebraic and visual information.", zh:"实变量实值函数按<b>增长速度</b>比较；函数图像在代数表达与直观形状之间转换。"},
+  {c:11, s:"11.2", en:"f(n) is O(g(n)) if |f(n)| ≤ C|g(n)| beyond some n₀; Ω is the lower bound and Θ means both bounds hold.", zh:"若存在常数 C 与 n₀ 使 |f(n)| ≤ C|g(n)|，则 f(n) 是 <b>O(g(n))</b>；<b>Ω</b> 是下界，<b>Θ</b> 表示上下界同阶。"},
+  {c:11, s:"11.3", en:"Algorithm efficiency counts basic operations as a function of input size, focusing on the worst case and ignoring constant factors.", zh:"<b>算法效率</b>把基本操作次数表示为输入规模的函数，关注<b>最坏情况</b>并忽略常数因子。"},
+  {c:11, s:"11.4", en:"Exponential functions eventually dominate every polynomial, while logarithmic growth is slower than any positive power.", zh:"<b>指数函数</b>最终增长快于任何多项式；<b>对数</b>增长慢于任何正幂函数。"},
+  {c:11, s:"11.5", en:"Nested loops typically give polynomial time; divide-and-conquer recurrences often give logarithmic or n log n behaviour.", zh:"<b>嵌套循环</b>通常是多项式时间；<b>分治</b>递推常得到对数级或 n log n 级复杂度。"},
+
+  /* Ch12 */
+  {c:12, s:"12.1", en:"An alphabet is a finite set of symbols; a string is a finite sequence over it, and a language is a set of strings.", zh:"<b>字母表</b>是有限符号集；<b>字符串</b>是字母表上的有限序列；<b>语言</b>是字符串的集合。"},
+  {c:12, s:"12.1", en:"Regular expressions are built from ∅, λ, symbols, and the operations union, concatenation and Kleene star.", zh:"<b>正则表达式</b>由 ∅、λ、单个符号以及并、连接、<b>克莱尼星号</b>三种运算构造。"},
+  {c:12, s:"12.2", en:"A deterministic finite-state automaton has states, an input alphabet, a transition function, a start state and accepting states.", zh:"<b>确定有限状态自动机</b>由状态集、输入字母表、转移函数、起始状态与接受状态组成。"},
+  {c:12, s:"12.2", en:"A string is accepted if processing it ends in an accepting state; the language of an automaton is the set of accepted strings.", zh:"若处理完字符串后停在<b>接受状态</b>，则该串被接受；自动机接受的全部字符串构成它识别的语言。"},
+  {c:12, s:"12.3", en:"Simplifying a finite-state automaton merges equivalent states, producing a minimal automaton recognizing the same language.", zh:"<b>化简有限状态自动机</b>通过合并等价状态得到识别同一语言的最小自动机。"},
+
+  /* —— 扩充部分 —— */
+  {c:1, s:"1.1", en:"A universal statement is disproved by a single counterexample, while an existential statement is proved by exhibiting one witness.", zh:"否证<b>全称命题</b>只需一个<b>反例</b>；证明<b>存在命题</b>只需举出一个<b>见证元</b>。"},
+  {c:1, s:"1.2", en:"Two sets are equal iff they have exactly the same elements; order of listing and repetition do not affect a set.", zh:"两集合相等当且仅当元素完全相同；列举顺序与重复书写都不改变集合本身。"},
+  {c:1, s:"1.2", en:"The Cartesian product A × B is the set of all ordered pairs (a, b) with a ∈ A and b ∈ B, so |A × B| = |A| · |B|.", zh:"<b>笛卡尔积</b> A × B 是所有有序对 (a, b) 的集合，因此元素个数 |A × B| = |A| · |B|。"},
+  {c:1, s:"1.2", en:"A is not a subset of B exactly when A contains at least one element that is not in B.", zh:"A 不是 B 的子集，当且仅当 A 中至少有一个元素不属于 B。"},
+  {c:1, s:"1.4", en:"The degree of a vertex counts incident edge-ends, and a loop contributes 2 to the degree.", zh:"顶点<b>度数</b>计算与之相连的边端数，<b>自环</b>对度数贡献 2。"},
+  {c:1, s:"1.4", en:"A simple graph has no loops and no parallel edges; a multigraph may have both.", zh:"<b>简单图</b>既无自环也无平行边；<b>多重图</b>允许两者存在。"},
+
+  {c:2, s:"2.1", en:"Conjunction p ∧ q is true only when both parts are true; disjunction p ∨ q is true when at least one part is true.", zh:"<b>合取</b> p ∧ q 仅当两部分都真时为真；<b>析取</b> p ∨ q 在至少一部分为真时为真（相容或）。"},
+  {c:2, s:"2.1", en:"Exclusive or (p ⊕ q) is true when exactly one of p, q is true, which differs from inclusive or.", zh:"<b>异或</b> p ⊕ q 在 p、q 恰有一个为真时为真，与日常「或」不同。"},
+  {c:2, s:"2.2", en:"A conditional p → q is false in exactly one case: p is true and q is false.", zh:"条件命题 p → q 只有一种情况为假：前件真而后件假。"},
+  {c:2, s:"2.2", en:"A biconditional p ↔ q is true exactly when p and q have the same truth value.", zh:"<b>双条件命题</b> p ↔ q 在 p 与 q 真值相同时为真。"},
+  {c:2, s:"2.3", en:"The converse error and the inverse error are the two common formal fallacies.", zh:"<b>肯定后件</b>与<b>否定前件</b>是两种最常见的论证谬误。"},
+  {c:2, s:"2.3", en:"An argument is sound if it is valid and every premise is actually true.", zh:"若论证有效且所有前提确实为真，则该论证<b>可靠</b>（sound）。"},
+  {c:2, s:"2.4", en:"NAND and NOR gates are functionally complete: any Boolean expression can be built from either one alone.", zh:"<b>与非门</b>与<b>或非门</b>具有功能完备性，单用其中一种即可构造任意布尔表达式。"},
+  {c:2, s:"2.5", en:"The two's complement of an n-bit integer x is 2ⁿ − x, which lets subtraction be performed as addition.", zh:"n 位整数 x 的<b>补码</b>是 2ⁿ − x，使减法可用加法电路完成。"},
+
+  {c:3, s:"3.1", en:"The truth set of a predicate P(x) over domain D is the set of all x in D for which P(x) is true.", zh:"谓词 P(x) 在论域 D 上的<b>真值集</b>是使 P(x) 为真的全部 x 组成的集合。"},
+  {c:3, s:"3.2", en:"“All P are Q” translates to ∀x (P(x) → Q(x)); “some P are Q” translates to ∃x (P(x) ∧ Q(x)).", zh:"「所有 P 都是 Q」译为 ∀x (P(x) → Q(x))；「有些 P 是 Q」译为 ∃x (P(x) ∧ Q(x))，注意后件用「且」。"},
+  {c:3, s:"3.3", en:"∃x ∀y R(x, y) implies ∀y ∃x R(x, y), but the converse fails in general.", zh:"∃x ∀y R(x, y) 可推出 ∀y ∃x R(x, y)，但反向一般不成立。"},
+  {c:3, s:"3.4", en:"An argument with quantifiers is invalid if it commits the converse or inverse error.", zh:"含量词的论证若犯<b>肯定后件</b>或<b>否定前件</b>的错误，则无效。"},
+
+  {c:4, s:"4.1", en:"To disprove a universal statement, one counterexample suffices; to prove an existential statement, one example suffices.", zh:"否证全称命题只需一个反例；证明存在命题只需构造一个实例。"},
+  {c:4, s:"4.3", en:"The sum of two rational numbers is rational, and the product of two rational numbers is rational.", zh:"两个有理数之和仍为有理数，两个有理数之积仍为有理数。"},
+  {c:4, s:"4.4", en:"Divisibility is transitive: if a | b and b | c, then a | c.", zh:"整除具有<b>传递性</b>：若 a | b 且 b | c，则 a | c。"},
+  {c:4, s:"4.5", en:"n mod d is defined as the remainder r in the quotient-remainder representation n = dq + r.", zh:"n mod d 就是商余表示 n = dq + r 中的余数 r。"},
+  {c:4, s:"4.6", en:"For every integer n, ⌊n/2⌋ + ⌈n/2⌉ = n.", zh:"对任意整数 n，恒有 ⌊n/2⌋ + ⌈n/2⌉ = n。"},
+  {c:4, s:"4.7", en:"To prove p → q by contradiction, assume p ∧ ¬q and derive a contradiction.", zh:"用反证法证 p → q 时，应假设 p ∧ ¬q 并推出矛盾。"},
+  {c:4, s:"4.10", en:"The Euclidean algorithm relies on gcd(a, b) = gcd(b, a mod b).", zh:"欧几里得算法的核心恒等式是 gcd(a, b) = gcd(b, a mod b)。"},
+
+  {c:5, s:"5.1", en:"Factorial notation n! = n · (n−1) · ⋯ · 2 · 1, with the convention 0! = 1.", zh:"<b>阶乘</b> n! = n · (n−1) ⋯ 2 · 1，并约定 0! = 1。"},
+  {c:5, s:"5.2", en:"The principle of induction: if P(n₀) holds and P(k) → P(k+1) for all k ≥ n₀, then P(n) holds for all n ≥ n₀.", zh:"<b>归纳原理</b>：若 P(n₀) 成立，且对所有 k ≥ n₀ 有 P(k) → P(k+1)，则所有 n ≥ n₀ 都使 P(n) 成立。"},
+  {c:5, s:"5.3", en:"Induction can establish inequalities, such as 2ⁿ > n² for all integers n ≥ 5.", zh:"归纳法可证明不等式，例如对所有 n ≥ 5 有 2ⁿ > n²。"},
+  {c:5, s:"5.4", en:"The well-ordering principle states that every nonempty set of nonnegative integers has a least element.", zh:"<b>良序原理</b>：任何非空的非负整数集合都有最小元。"},
+  {c:5, s:"5.8", en:"If the characteristic equation has a repeated root r, the general solution includes a term n · rⁿ.", zh:"若特征方程有<b>重根</b> r，通解中要额外包含 n · rⁿ 这一项。"},
+
+  {c:6, s:"6.1", en:"The power set of a set with n elements contains exactly 2ⁿ elements.", zh:"含 n 个元素的集合，其<b>幂集</b>恰有 2ⁿ 个元素。"},
+  {c:6, s:"6.2", en:"Basic identities: A ∪ ∅ = A, A ∩ U = A, A ∪ Aᶜ = U and A ∩ Aᶜ = ∅.", zh:"基本恒等式：A ∪ ∅ = A，A ∩ U = A，A ∪ Aᶜ = U，A ∩ Aᶜ = ∅。"},
+  {c:6, s:"6.3", en:"A claimed set identity is disproved by finding one element that belongs to exactly one side.", zh:"否证集合恒等式，只需找到一个只属于等式一边的元素。"},
+  {c:6, s:"6.4", en:"De Morgan's laws hold in every Boolean algebra, not only for sets.", zh:"德摩根律在任意<b>布尔代数</b>中都成立，并不限于集合运算。"},
+
+  {c:7, s:"7.1", en:"The identity function i_A: A → A is defined by i_A(x) = x for every x in A.", zh:"<b>恒等函数</b> i_A: A → A 定义为对每个 x ∈ A 有 i_A(x) = x。"},
+  {c:7, s:"7.2", en:"For finite sets A and B with |A| = |B|, a function f: A → B is one-to-one iff it is onto.", zh:"对元素个数相等的有限集 A、B，函数 f: A → B 是单射当且仅当是满射。"},
+  {c:7, s:"7.2", en:"If |A| > |B|, no function from A to B can be one-to-one, by the pigeonhole principle.", zh:"若 |A| > |B|，由抽屉原理，从 A 到 B 的函数不可能是单射。"},
+  {c:7, s:"7.3", en:"Function composition is associative but not commutative in general.", zh:"函数复合满足<b>结合律</b>，但一般不满足交换律。"},
+  {c:7, s:"7.4", en:"The set of rational numbers is countably infinite, whereas the set of real numbers is uncountable.", zh:"有理数集是<b>可数无限</b>的，而实数集是<b>不可数</b>的。"},
+
+  {c:8, s:"8.1", en:"The inverse of a relation R is R⁻¹ = {(y, x) | (x, y) ∈ R}.", zh:"关系 R 的<b>逆关系</b>为 R⁻¹ = {(y, x) | (x, y) ∈ R}。"},
+  {c:8, s:"8.2", en:"A relation on a finite set can be stored as a zero-one matrix, where entry (i, j) is 1 exactly when aᵢ R aⱼ.", zh:"有限集上的关系可用<b>零一矩阵</b>表示，第 (i, j) 项为 1 当且仅当 aᵢ R aⱼ。"},
+  {c:8, s:"8.3", en:"Two elements are equivalent under an equivalence relation iff they belong to the same equivalence class.", zh:"在等价关系下，两个元素等价当且仅当它们属于同一个<b>等价类</b>。"},
+  {c:8, s:"8.4", en:"a ≡ b (mod n) iff a mod n = b mod n, so congruence classes are determined by remainders.", zh:"a ≡ b (mod n) 当且仅当 a mod n = b mod n，因此同余类由余数决定。"},
+  {c:8, s:"8.5", en:"Maximal and minimal elements of a partially ordered set need not be unique, and need not be greatest or least.", zh:"偏序集中的<b>极大元</b>与<b>极小元</b>未必唯一，也未必是最大元或最小元。"},
+
+  {c:9, s:"9.1", en:"For a finite sample space with equally likely outcomes, P(E) = |E| / |S|.", zh:"当样本空间有限且各结果等可能时，P(E) = |E| / |S|。"},
+  {c:9, s:"9.2", en:"A possibility tree displays every outcome of a multi-stage process, and its leaves count the total cases.", zh:"<b>可能性树</b>展示多阶段过程的全部结果，叶节点数即总情形数。"},
+  {c:9, s:"9.3", en:"For any two sets, |A ∪ B| = |A| + |B| − |A ∩ B|.", zh:"对任意两个集合，|A ∪ B| = |A| + |B| − |A ∩ B|。"},
+  {c:9, s:"9.4", en:"The generalized pigeonhole principle: distributing n items into m boxes forces some box to hold at least ⌈n/m⌉ items.", zh:"<b>推广抽屉原理</b>：把 n 个物品放入 m 个盒子，必有一个盒子至少装 ⌈n/m⌉ 个。"},
+  {c:9, s:"9.9", en:"Bayes' formula: P(A | B) = P(B | A) · P(A) / P(B).", zh:"<b>贝叶斯公式</b>：P(A | B) = P(B | A) · P(A) / P(B)。"},
+
+  {c:10, s:"10.1", en:"A graph is connected if there is a walk between every pair of vertices.", zh:"若任意两顶点之间都有途径，则该图<b>连通</b>。"},
+  {c:10, s:"10.1", en:"A Hamiltonian circuit visits every vertex exactly once and returns to the start.", zh:"<b>哈密顿回路</b>恰好访问每个顶点一次并回到起点。"},
+  {c:10, s:"10.2", en:"The incidence matrix has one row per vertex and one column per edge, marking which vertices an edge joins.", zh:"<b>关联矩阵</b>每行对应顶点、每列对应边，标记边所连接的顶点。"},
+  {c:10, s:"10.4", en:"Every tree with at least two vertices has at least two vertices of degree 1 (leaves).", zh:"含至少两个顶点的树，至少有两个度数为 1 的顶点，即<b>叶</b>。"},
+  {c:10, s:"10.6", en:"Kruskal's algorithm builds a minimum spanning tree by repeatedly adding the cheapest edge that creates no cycle.", zh:"<b>Kruskal 算法</b>反复加入不构成回路的最便宜边，构造<b>最小生成树</b>。"},
+
+  {c:11, s:"11.2", en:"Big-O is transitive: if f = O(g) and g = O(h), then f = O(h).", zh:"大 O 具有<b>传递性</b>：若 f = O(g) 且 g = O(h)，则 f = O(h)。"},
+  {c:11, s:"11.2", en:"A polynomial of degree d has order exactly d, since lower-order terms are dominated.", zh:"d 次多项式的阶恰为 d，因为低阶项被高阶项支配。"},
+  {c:11, s:"11.3", en:"Sequential search is O(n) in the worst case, while binary search on a sorted array is O(log n).", zh:"<b>顺序查找</b>最坏为 O(n)，而有序数组上的<b>二分查找</b>为 O(log n)。"},
+  {c:11, s:"11.4", en:"Change of base: log_b x = ln x / ln b, so all logarithmic orders are equivalent up to a constant.", zh:"<b>换底公式</b> log_b x = ln x / ln b，说明所有对数阶只相差常数因子。"},
+  {c:11, s:"11.5", en:"Insertion sort runs in O(n²), whereas merge sort achieves O(n log n).", zh:"插入排序为 O(n²)，而归并排序达到 O(n log n)。"},
+
+  {c:12, s:"12.1", en:"The Kleene star L* is the set of all finite concatenations of strings from L, including the empty string.", zh:"<b>克莱尼星号</b> L* 是 L 中字符串的所有有限连接，包含空串。"},
+  {c:12, s:"12.2", en:"A DFA has exactly one outgoing transition for each state-symbol pair, which makes its behaviour deterministic.", zh:"确定自动机对每个「状态–符号」对恰有一条出边，因此行为是确定的。"},
+  {c:12, s:"12.2", en:"The language accepted by an automaton is the set of all strings that end in an accepting state.", zh:"自动机接受的语言，是所有处理完毕后停在接受状态的字符串构成的集合。"},
+  {c:12, s:"12.3", en:"Two states are equivalent if, for every input string, they either both accept or both reject.", zh:"若对每个输入串，两个状态同时接受或同时拒绝，则这两个状态<b>等价</b>。"},
+
+  {c:1, s:"1.2", en:"The notation x ∈ A means x is an element of A, and x ∉ A means it is not; a set is determined entirely by its members.", zh:"x ∈ A 表示 x 是 A 的元素，x ∉ A 表示不是；集合完全由它的元素决定。"},
+  {c:1, s:"1.2", en:"A set may be finite or infinite; listing order and repeated elements do not change the set.", zh:"集合可以是<b>有限集</b>或<b>无限集</b>；书写顺序与重复元素都不改变集合。"},
+  {c:2, s:"2.1", en:"The conditional p → q is logically equivalent to ¬p ∨ q.", zh:"条件命题 p → q 逻辑等价于 ¬p ∨ q，这是化简蕴含式的常用恒等式。"},
+  {c:2, s:"2.1", en:"The negation of p → q is p ∧ ¬q, not another conditional.", zh:"p → q 的否定是 p ∧ ¬q，而不是另一个条件命题。"},
+  {c:2, s:"2.2", en:"Two statement forms are equivalent exactly when their truth tables have identical final columns.", zh:"两个命题形式等价，当且仅当真值表的最后一列完全相同。"},
+  {c:3, s:"3.2", en:"The negation of ∀x (P(x) → Q(x)) is ∃x (P(x) ∧ ¬Q(x)).", zh:"∀x (P(x) → Q(x)) 的否定是 ∃x (P(x) ∧ ¬Q(x))，即「存在 P 而非 Q」。"},
+  {c:3, s:"3.2", en:"∀x ∈ D, P(x) can be rewritten as ∀x (x ∈ D → P(x)).", zh:"∀x ∈ D, P(x) 可改写为 ∀x (x ∈ D → P(x))，把论域限制写成蕴含。"},
+  {c:3, s:"3.1", en:"A sentence with a free variable is not a proposition until the variable is bound or replaced by a value.", zh:"含<b>自由变量</b>的语句在被量词约束或代入具体值之前，还不是命题。"},
+  {c:4, s:"4.1", en:"An integer n is even exactly when n ≡ 0 (mod 2), linking parity to congruence.", zh:"整数 n 是偶数当且仅当 n ≡ 0 (mod 2)，把奇偶性与同余联系起来。"},
+  {c:4, s:"4.7", en:"If n² is even then n is even, most easily proved by contraposition.", zh:"若 n² 是偶数则 n 是偶数，用<b>逆否证法</b>最简洁。"},
+  {c:4, s:"4.5", en:"There is no integer strictly between 0 and 1, a fact used in well-ordering arguments.", zh:"0 与 1 之间不存在整数，这一事实常用于良序论证。"},
+  {c:5, s:"5.1", en:"The geometric sum: 1 + r + r² + ⋯ + rⁿ = (rⁿ⁺¹ − 1)/(r − 1) for r ≠ 1.", zh:"<b>等比求和</b>：当 r ≠ 1 时，1 + r + ⋯ + rⁿ = (rⁿ⁺¹ − 1)/(r − 1)。"},
+  {c:5, s:"5.1", en:"Σ_{k=1}^{n} k² = n(n + 1)(2n + 1)/6.", zh:"平方和公式：Σ_{k=1}^{n} k² = n(n + 1)(2n + 1)/6。"},
+  {c:5, s:"5.6", en:"A recurrence relation together with initial conditions determines a unique sequence.", zh:"<b>递推关系</b>加上<b>初始条件</b>唯一确定一个序列。"},
+  {c:6, s:"6.2", en:"Distributivity also holds in the form A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C).", zh:"分配律还有形式 A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)。"},
+  {c:6, s:"6.2", en:"A ⊆ B iff A ∪ B = B iff A ∩ B = A.", zh:"A ⊆ B 等价于 A ∪ B = B，也等价于 A ∩ B = A。"},
+  {c:7, s:"7.3", en:"The composition of two bijections is again a bijection.", zh:"两个<b>双射</b>的复合仍然是双射。"},
+  {c:7, s:"7.4", en:"A set is countable if it is finite or countably infinite.", zh:"若集合有限或可数无限，则称它是<b>可数</b>的。"},
+  {c:7, s:"7.4", en:"The union of countably many countable sets is countable.", zh:"可数多个可数集合的并集仍是可数的。"},
+  {c:8, s:"8.3", en:"An equivalence relation on A induces a partition of A, and every partition arises from exactly one equivalence relation.", zh:"A 上的等价关系诱导 A 的一个<b>划分</b>，反之每个划分也唯一对应一个等价关系。"},
+  {c:8, s:"8.4", en:"Congruence modulo n has exactly n distinct equivalence classes, indexed by the residues 0 to n − 1.", zh:"模 n 同余恰有 n 个不同的<b>等价类</b>，由余数 0 到 n − 1 标号。"},
+  {c:8, s:"8.5", en:"In a partially ordered set, a greatest element, if it exists, is unique.", zh:"偏序集中若存在<b>最大元</b>，则它必唯一。"},
+  {c:9, s:"9.5", en:"C(n, r) = C(n, n − r), which allows choosing the smaller of the two counts.", zh:"组合数满足 C(n, r) = C(n, n − r)，计算时可取两者中较小的一侧。"},
+  {c:9, s:"9.5", en:"P(n, r) = n!/(n − r)! counts ordered selections of r items from n.", zh:"<b>排列数</b> P(n, r) = n!/(n − r)! 统计从 n 个中取 r 个的有序选取。"},
+  {c:9, s:"9.9", en:"If A and B are independent, then P(A ∩ B) = P(A) · P(B).", zh:"若事件 A 与 B <b>独立</b>，则 P(A ∩ B) = P(A) · P(B)。"},
+  {c:10, s:"10.6", en:"Every connected graph has a spanning tree.", zh:"每个<b>连通图</b>都至少存在一棵生成树。"},
+  {c:10, s:"10.2", en:"The adjacency matrix of an undirected graph is symmetric.", zh:"无向图的<b>邻接矩阵</b>是对称矩阵。"},
+  {c:11, s:"11.2", en:"If f = Θ(g), then f and g have the same order of growth.", zh:"若 f = Θ(g)，则 f 与 g 具有相同的增长阶。"},
+  {c:11, s:"11.4", en:"n! grows faster than any exponential function cⁿ for fixed c.", zh:"对固定常数 c，阶乘 n! 的增长快于任何指数函数 cⁿ。"},
+  {c:12, s:"12.2", en:"Every regular language is accepted by some finite-state automaton.", zh:"每个<b>正则语言</b>都能被某个有限状态自动机接受。"}
+];
+
+/* ============================================================
+   术语表
+   ============================================================ */
+const TERMS = [
+  {c:1, en:"variable", zh:"变量"},
+  {c:1, en:"universal statement", zh:"全称命题"},
+  {c:1, en:"existential statement", zh:"存在命题"},
+  {c:1, en:"counterexample", zh:"反例"},
+  {c:1, en:"set", zh:"集合"},
+  {c:1, en:"element", zh:"元素"},
+  {c:1, en:"subset", zh:"子集"},
+  {c:1, en:"proper subset", zh:"真子集"},
+  {c:1, en:"empty set", zh:"空集"},
+  {c:1, en:"ordered pair", zh:"有序对"},
+  {c:1, en:"Cartesian product", zh:"笛卡尔积"},
+  {c:1, en:"relation", zh:"关系"},
+  {c:1, en:"function", zh:"函数"},
+  {c:1, en:"domain", zh:"定义域"},
+  {c:1, en:"co-domain", zh:"陪域"},
+  {c:1, en:"vertex", zh:"顶点"},
+  {c:1, en:"edge", zh:"边"},
+  {c:1, en:"loop", zh:"自环"},
+  {c:1, en:"parallel edges", zh:"平行边"},
+  {c:1, en:"degree", zh:"度"},
+
+  {c:2, en:"statement", zh:"命题"},
+  {c:2, en:"negation", zh:"否定"},
+  {c:2, en:"conjunction", zh:"合取"},
+  {c:2, en:"disjunction", zh:"析取"},
+  {c:2, en:"truth table", zh:"真值表"},
+  {c:2, en:"tautology", zh:"重言式"},
+  {c:2, en:"contradiction", zh:"矛盾式"},
+  {c:2, en:"logical equivalence", zh:"逻辑等价"},
+  {c:2, en:"De Morgan's laws", zh:"德摩根律"},
+  {c:2, en:"conditional statement", zh:"条件命题"},
+  {c:2, en:"converse", zh:"逆命题"},
+  {c:2, en:"inverse", zh:"否命题"},
+  {c:2, en:"contrapositive", zh:"逆否命题"},
+  {c:2, en:"biconditional", zh:"双条件命题"},
+  {c:2, en:"necessary condition", zh:"必要条件"},
+  {c:2, en:"sufficient condition", zh:"充分条件"},
+  {c:2, en:"valid argument", zh:"有效论证"},
+  {c:2, en:"modus ponens", zh:"肯定前件式"},
+  {c:2, en:"modus tollens", zh:"否定后件式"},
+  {c:2, en:"fallacy", zh:"谬误"},
+
+  {c:3, en:"predicate", zh:"谓词"},
+  {c:3, en:"quantifier", zh:"量词"},
+  {c:3, en:"universal quantifier", zh:"全称量词"},
+  {c:3, en:"existential quantifier", zh:"存在量词"},
+  {c:3, en:"free variable", zh:"自由变量"},
+  {c:3, en:"bound variable", zh:"约束变量"},
+  {c:3, en:"vacuously true", zh:"空真"},
+  {c:3, en:"universal modus ponens", zh:"全称肯定前件式"},
+
+  {c:4, en:"even integer", zh:"偶数"},
+  {c:4, en:"odd integer", zh:"奇数"},
+  {c:4, en:"direct proof", zh:"直接证明"},
+  {c:4, en:"constructive proof", zh:"构造性证明"},
+  {c:4, en:"rational number", zh:"有理数"},
+  {c:4, en:"divisibility", zh:"整除性"},
+  {c:4, en:"prime number", zh:"质数"},
+  {c:4, en:"composite number", zh:"合数"},
+  {c:4, en:"quotient-remainder theorem", zh:"商余定理"},
+  {c:4, en:"floor", zh:"下取整"},
+  {c:4, en:"ceiling", zh:"上取整"},
+  {c:4, en:"proof by contradiction", zh:"反证法"},
+  {c:4, en:"proof by contraposition", zh:"逆否证法"},
+  {c:4, en:"irrational number", zh:"无理数"},
+  {c:4, en:"handshake theorem", zh:"握手定理"},
+  {c:4, en:"Euclidean algorithm", zh:"欧几里得算法"},
+  {c:4, en:"greatest common divisor", zh:"最大公约数"},
+
+  {c:5, en:"sequence", zh:"序列"},
+  {c:5, en:"explicit formula", zh:"通项公式"},
+  {c:5, en:"summation notation", zh:"求和记号"},
+  {c:5, en:"mathematical induction", zh:"数学归纳法"},
+  {c:5, en:"inductive step", zh:"归纳步"},
+  {c:5, en:"strong induction", zh:"强归纳法"},
+  {c:5, en:"well-ordering principle", zh:"良序原理"},
+  {c:5, en:"loop invariant", zh:"循环不变式"},
+  {c:5, en:"recurrence relation", zh:"递推关系"},
+  {c:5, en:"iteration", zh:"迭代法"},
+  {c:5, en:"characteristic equation", zh:"特征方程"},
+  {c:5, en:"structural induction", zh:"结构归纳法"},
+
+  {c:6, en:"element method", zh:"元素法"},
+  {c:6, en:"power set", zh:"幂集"},
+  {c:6, en:"union", zh:"并集"},
+  {c:6, en:"intersection", zh:"交集"},
+  {c:6, en:"complement", zh:"补集"},
+  {c:6, en:"set difference", zh:"差集"},
+  {c:6, en:"disjoint sets", zh:"不相交集合"},
+  {c:6, en:"Boolean algebra", zh:"布尔代数"},
+  {c:6, en:"Russell's paradox", zh:"罗素悖论"},
+  {c:6, en:"halting problem", zh:"停机问题"},
+
+  {c:7, en:"one-to-one", zh:"单射"},
+  {c:7, en:"onto", zh:"满射"},
+  {c:7, en:"bijection", zh:"双射"},
+  {c:7, en:"inverse function", zh:"反函数"},
+  {c:7, en:"composition", zh:"复合"},
+  {c:7, en:"range", zh:"值域"},
+  {c:7, en:"cardinality", zh:"基数"},
+  {c:7, en:"countably infinite", zh:"可数无限"},
+  {c:7, en:"uncountable", zh:"不可数"},
+  {c:7, en:"diagonal argument", zh:"对角线法"},
+  {c:7, en:"pigeonhole principle", zh:"抽屉原理"},
+
+  {c:8, en:"reflexive", zh:"自反"},
+  {c:8, en:"symmetric", zh:"对称"},
+  {c:8, en:"transitive", zh:"传递"},
+  {c:8, en:"equivalence relation", zh:"等价关系"},
+  {c:8, en:"equivalence class", zh:"等价类"},
+  {c:8, en:"partition", zh:"划分"},
+  {c:8, en:"congruence", zh:"同余"},
+  {c:8, en:"modular arithmetic", zh:"模运算"},
+  {c:8, en:"partial order", zh:"偏序"},
+  {c:8, en:"Hasse diagram", zh:"哈斯图"},
+  {c:8, en:"antisymmetric", zh:"反对称"},
+  {c:8, en:"total order", zh:"全序"},
+
+  {c:9, en:"sample space", zh:"样本空间"},
+  {c:9, en:"event", zh:"事件"},
+  {c:9, en:"multiplication rule", zh:"乘法法则"},
+  {c:9, en:"addition rule", zh:"加法法则"},
+  {c:9, en:"inclusion-exclusion", zh:"容斥原理"},
+  {c:9, en:"combination", zh:"组合"},
+  {c:9, en:"permutation", zh:"排列"},
+  {c:9, en:"binomial theorem", zh:"二项式定理"},
+  {c:9, en:"Pascal's formula", zh:"帕斯卡公式"},
+  {c:9, en:"expected value", zh:"期望值"},
+  {c:9, en:"conditional probability", zh:"条件概率"},
+  {c:9, en:"independent events", zh:"独立事件"},
+  {c:9, en:"Bayes' formula", zh:"贝叶斯公式"},
+
+  {c:10, en:"walk", zh:"途径"},
+  {c:10, en:"trail", zh:"迹"},
+  {c:10, en:"path", zh:"路径"},
+  {c:10, en:"circuit", zh:"回路"},
+  {c:10, en:"Euler circuit", zh:"欧拉回路"},
+  {c:10, en:"Hamiltonian circuit", zh:"哈密顿回路"},
+  {c:10, en:"adjacency matrix", zh:"邻接矩阵"},
+  {c:10, en:"isomorphism", zh:"同构"},
+  {c:10, en:"tree", zh:"树"},
+  {c:10, en:"spanning tree", zh:"生成树"},
+  {c:10, en:"rooted tree", zh:"有根树"},
+  {c:10, en:"binary tree", zh:"二叉树"},
+  {c:10, en:"weighted graph", zh:"加权图"},
+  {c:10, en:"shortest path", zh:"最短路"},
+
+  {c:11, en:"Big-O notation", zh:"大 O 记号"},
+  {c:11, en:"Big-Omega notation", zh:"大 Ω 记号"},
+  {c:11, en:"Big-Theta notation", zh:"大 Θ 记号"},
+  {c:11, en:"time complexity", zh:"时间复杂度"},
+  {c:11, en:"worst-case analysis", zh:"最坏情况分析"},
+  {c:11, en:"logarithmic growth", zh:"对数增长"},
+  {c:11, en:"exponential growth", zh:"指数增长"},
+
+  {c:12, en:"alphabet", zh:"字母表"},
+  {c:12, en:"string", zh:"字符串"},
+  {c:12, en:"formal language", zh:"形式语言"},
+  {c:12, en:"regular expression", zh:"正则表达式"},
+  {c:12, en:"Kleene star", zh:"克莱尼星号"},
+  {c:12, en:"finite-state automaton", zh:"有限状态自动机"},
+  {c:12, en:"accepting state", zh:"接受状态"},
+  {c:12, en:"transition diagram", zh:"状态转移图"},
+  {c:12, en:"nondeterministic automaton", zh:"非确定自动机"},
+
+  /* —— 扩充部分 —— */
+  {c:1, en:"roster notation", zh:"列举法"},
+  {c:1, en:"set-builder notation", zh:"描述法"},
+  {c:1, en:"universal set", zh:"全集"},
+  {c:1, en:"superset", zh:"超集"},
+  {c:1, en:"simple graph", zh:"简单图"},
+  {c:1, en:"directed graph", zh:"有向图"},
+  {c:1, en:"directed edge", zh:"有向边"},
+  {c:1, en:"incident", zh:"关联"},
+  {c:1, en:"subgraph", zh:"子图"},
+  {c:1, en:"bipartite graph", zh:"二部图"},
+  {c:1, en:"complete graph", zh:"完全图"},
+  {c:1, en:"multigraph", zh:"多重图"},
+
+  {c:2, en:"compound statement", zh:"复合命题"},
+  {c:2, en:"statement variable", zh:"命题变量"},
+  {c:2, en:"logical connective", zh:"逻辑连接词"},
+  {c:2, en:"truth value", zh:"真值"},
+  {c:2, en:"inclusive or", zh:"相容或"},
+  {c:2, en:"exclusive or", zh:"异或"},
+  {c:2, en:"contingency", zh:"偶然式"},
+  {c:2, en:"premise", zh:"前提"},
+  {c:2, en:"conclusion", zh:"结论"},
+  {c:2, en:"rule of inference", zh:"推理规则"},
+  {c:2, en:"sound argument", zh:"可靠论证"},
+  {c:2, en:"converse error", zh:"肯定后件谬误"},
+  {c:2, en:"inverse error", zh:"否定前件谬误"},
+  {c:2, en:"digital logic circuit", zh:"数字逻辑电路"},
+  {c:2, en:"and-gate", zh:"与门"},
+  {c:2, en:"or-gate", zh:"或门"},
+  {c:2, en:"not-gate", zh:"非门"},
+  {c:2, en:"nand-gate", zh:"与非门"},
+  {c:2, en:"boolean variable", zh:"布尔变量"},
+
+  {c:3, en:"truth set", zh:"真值集"},
+  {c:3, en:"domain of discourse", zh:"论域"},
+  {c:3, en:"universal conditional", zh:"全称条件命题"},
+  {c:3, en:"quantified statement", zh:"量化命题"},
+  {c:3, en:"witness", zh:"见证元"},
+  {c:3, en:"multiple quantifiers", zh:"多重量词"},
+  {c:3, en:"predicate symbol", zh:"谓词符号"},
+
+  {c:4, en:"theorem", zh:"定理"},
+  {c:4, en:"lemma", zh:"引理"},
+  {c:4, en:"corollary", zh:"推论"},
+  {c:4, en:"axiom", zh:"公理"},
+  {c:4, en:"conjecture", zh:"猜想"},
+  {c:4, en:"proof by cases", zh:"分情况证明"},
+  {c:4, en:"proof by exhaustion", zh:"穷举证明"},
+  {c:4, en:"nonconstructive proof", zh:"非构造性证明"},
+  {c:4, en:"existence proof", zh:"存在性证明"},
+  {c:4, en:"unique existence", zh:"唯一存在"},
+  {c:4, en:"relatively prime", zh:"互质"},
+  {c:4, en:"least common multiple", zh:"最小公倍数"},
+  {c:4, en:"divisor", zh:"因数"},
+  {c:4, en:"multiple", zh:"倍数"},
+  {c:4, en:"perfect square", zh:"完全平方数"},
+  {c:4, en:"modulo", zh:"取模"},
+  {c:4, en:"remainder", zh:"余数"},
+  {c:4, en:"quotient", zh:"商"},
+
+  {c:5, en:"recursive definition", zh:"递归定义"},
+  {c:5, en:"summation", zh:"求和"},
+  {c:5, en:"product notation", zh:"求积记号"},
+  {c:5, en:"factorial", zh:"阶乘"},
+  {c:5, en:"arithmetic sequence", zh:"等差数列"},
+  {c:5, en:"geometric sequence", zh:"等比数列"},
+  {c:5, en:"Fibonacci sequence", zh:"斐波那契数列"},
+  {c:5, en:"closed form", zh:"闭式"},
+  {c:5, en:"base case", zh:"基础情形"},
+  {c:5, en:"inductive hypothesis", zh:"归纳假设"},
+  {c:5, en:"homogeneous recurrence", zh:"齐次递推"},
+  {c:5, en:"characteristic root", zh:"特征根"},
+  {c:5, en:"general solution", zh:"通解"},
+  {c:5, en:"particular solution", zh:"特解"},
+
+  {c:6, en:"Venn diagram", zh:"韦恩图"},
+  {c:6, en:"symmetric difference", zh:"对称差"},
+  {c:6, en:"set identity", zh:"集合恒等式"},
+  {c:6, en:"idempotent law", zh:"幂等律"},
+  {c:6, en:"absorption law", zh:"吸收律"},
+  {c:6, en:"distributive law", zh:"分配律"},
+  {c:6, en:"commutative law", zh:"交换律"},
+  {c:6, en:"associative law", zh:"结合律"},
+  {c:6, en:"complement law", zh:"补律"},
+  {c:6, en:"duality principle", zh:"对偶原理"},
+  {c:6, en:"element argument", zh:"元素论证"},
+
+  {c:7, en:"injective", zh:"单射的"},
+  {c:7, en:"surjective", zh:"满射的"},
+  {c:7, en:"bijective", zh:"双射的"},
+  {c:7, en:"identity function", zh:"恒等函数"},
+  {c:7, en:"constant function", zh:"常函数"},
+  {c:7, en:"image", zh:"像"},
+  {c:7, en:"preimage", zh:"原像"},
+  {c:7, en:"inverse image", zh:"逆像"},
+  {c:7, en:"restriction of a function", zh:"函数的限制"},
+  {c:7, en:"countable", zh:"可数"},
+  {c:7, en:"Cantor's theorem", zh:"康托定理"},
+  {c:7, en:"Schröder-Bernstein theorem", zh:"薛德尔–伯恩斯坦定理"},
+
+  {c:8, en:"binary relation", zh:"二元关系"},
+  {c:8, en:"reflexive closure", zh:"自反闭包"},
+  {c:8, en:"symmetric closure", zh:"对称闭包"},
+  {c:8, en:"transitive closure", zh:"传递闭包"},
+  {c:8, en:"quotient set", zh:"商集"},
+  {c:8, en:"congruence class", zh:"同余类"},
+  {c:8, en:"modulus", zh:"模数"},
+  {c:8, en:"residue", zh:"剩余"},
+  {c:8, en:"multiplicative inverse", zh:"乘法逆元"},
+  {c:8, en:"RSA cipher", zh:"RSA 密码"},
+  {c:8, en:"comparable elements", zh:"可比较元素"},
+  {c:8, en:"maximal element", zh:"极大元"},
+  {c:8, en:"minimal element", zh:"极小元"},
+  {c:8, en:"greatest element", zh:"最大元"},
+  {c:8, en:"least element", zh:"最小元"},
+  {c:8, en:"topological sorting", zh:"拓扑排序"},
+  {c:8, en:"lexicographic order", zh:"字典序"},
+
+  {c:9, en:"probability", zh:"概率"},
+  {c:9, en:"outcome", zh:"结果"},
+  {c:9, en:"equally likely", zh:"等可能"},
+  {c:9, en:"mutually exclusive", zh:"互斥"},
+  {c:9, en:"complement of an event", zh:"事件的补"},
+  {c:9, en:"possibility tree", zh:"可能性树"},
+  {c:9, en:"generalized pigeonhole principle", zh:"推广抽屉原理"},
+  {c:9, en:"r-combination", zh:"r 组合"},
+  {c:9, en:"binomial coefficient", zh:"二项式系数"},
+  {c:9, en:"Pascal's triangle", zh:"帕斯卡三角"},
+  {c:9, en:"probability distribution", zh:"概率分布"},
+  {c:9, en:"variance", zh:"方差"},
+  {c:9, en:"Bayes' theorem", zh:"贝叶斯定理"},
+  {c:9, en:"law of total probability", zh:"全概率公式"},
+
+  {c:10, en:"connected graph", zh:"连通图"},
+  {c:10, en:"disconnected graph", zh:"不连通图"},
+  {c:10, en:"connected component", zh:"连通分支"},
+  {c:10, en:"forest", zh:"森林"},
+  {c:10, en:"leaf", zh:"叶"},
+  {c:10, en:"internal vertex", zh:"内部顶点"},
+  {c:10, en:"level of a vertex", zh:"顶点的层"},
+  {c:10, en:"height of a tree", zh:"树高"},
+  {c:10, en:"binary search tree", zh:"二叉搜索树"},
+  {c:10, en:"minimum spanning tree", zh:"最小生成树"},
+  {c:10, en:"weight", zh:"权"},
+  {c:10, en:"Dijkstra's algorithm", zh:"Dijkstra 算法"},
+  {c:10, en:"Prim's algorithm", zh:"Prim 算法"},
+  {c:10, en:"Kruskal's algorithm", zh:"Kruskal 算法"},
+  {c:10, en:"traveling salesperson problem", zh:"旅行商问题"},
+
+  {c:11, en:"order of a function", zh:"函数的阶"},
+  {c:11, en:"growth rate", zh:"增长率"},
+  {c:11, en:"upper bound", zh:"上界"},
+  {c:11, en:"lower bound", zh:"下界"},
+  {c:11, en:"asymptotic", zh:"渐近的"},
+  {c:11, en:"dominant term", zh:"主导项"},
+  {c:11, en:"logarithm", zh:"对数"},
+  {c:11, en:"exponential function", zh:"指数函数"},
+  {c:11, en:"polynomial function", zh:"多项式函数"},
+  {c:11, en:"binary search", zh:"二分查找"},
+  {c:11, en:"sequential search", zh:"顺序查找"},
+  {c:11, en:"merge sort", zh:"归并排序"},
+  {c:11, en:"insertion sort", zh:"插入排序"},
+  {c:11, en:"algorithm", zh:"算法"},
+  {c:11, en:"pseudocode", zh:"伪代码"},
+
+  {c:12, en:"empty string", zh:"空串"},
+  {c:12, en:"length of a string", zh:"字符串长度"},
+  {c:12, en:"concatenation", zh:"连接"},
+  {c:12, en:"regular language", zh:"正则语言"},
+  {c:12, en:"state", zh:"状态"},
+  {c:12, en:"transition", zh:"转移"},
+  {c:12, en:"start state", zh:"起始状态"},
+  {c:12, en:"dead state", zh:"死状态"},
+  {c:12, en:"transition table", zh:"转移表"},
+  {c:12, en:"acceptance", zh:"接受"},
+  {c:12, en:"rejection", zh:"拒绝"},
+
+  {c:1, en:"ordered triple", zh:"三元组"},
+  {c:1, en:"finite set", zh:"有限集"},
+  {c:1, en:"infinite set", zh:"无限集"},
+  {c:1, en:"set equality", zh:"集合相等"},
+
+  {c:2, en:"implication", zh:"蕴含"},
+  {c:2, en:"antecedent", zh:"前件"},
+  {c:2, en:"consequent", zh:"后件"},
+  {c:2, en:"truth table method", zh:"真值表法"},
+
+  {c:3, en:"open sentence", zh:"开语句"},
+  {c:3, en:"quantifier scope", zh:"量词辖域"},
+  {c:3, en:"existential generalization", zh:"存在推广"},
+  {c:3, en:"universal instantiation", zh:"全称实例化"},
+
+  {c:4, en:"integer", zh:"整数"},
+  {c:4, en:"positive integer", zh:"正整数"},
+  {c:4, en:"negative integer", zh:"负整数"},
+  {c:4, en:"prime factorization", zh:"质因数分解"},
+  {c:4, en:"fundamental theorem of arithmetic", zh:"算术基本定理"},
+  {c:4, en:"divisibility test", zh:"整除性检验"},
+
+  {c:5, en:"initial condition", zh:"初始条件"},
+  {c:5, en:"recursive sequence", zh:"递归序列"},
+  {c:5, en:"summation formula", zh:"求和公式"},
+  {c:5, en:"strong induction hypothesis", zh:"强归纳假设"},
+
+  {c:6, en:"membership table", zh:"成员表"},
+  {c:6, en:"set partition", zh:"集合划分"},
+  {c:6, en:"Cartesian power", zh:"笛卡尔幂"},
+  {c:6, en:"set inclusion", zh:"集合包含"},
+
+  {c:7, en:"one-to-one correspondence", zh:"一一对应"},
+  {c:7, en:"countable set", zh:"可数集"},
+  {c:7, en:"uncountably infinite", zh:"不可数无限"},
+  {c:7, en:"cardinal number", zh:"基数（大小）"},
+
+  {c:8, en:"relation matrix", zh:"关系矩阵"},
+  {c:8, en:"congruence modulo n", zh:"模 n 同余"},
+  {c:8, en:"modular inverse", zh:"模逆元"},
+  {c:8, en:"partition induced by a relation", zh:"关系诱导的划分"},
+
+  {c:9, en:"sample point", zh:"样本点"},
+  {c:9, en:"random variable", zh:"随机变量"},
+  {c:9, en:"fair die", zh:"均匀骰子"},
+  {c:9, en:"ordered selection", zh:"有序选取"},
+  {c:9, en:"unordered selection", zh:"无序选取"},
+
+  {c:10, en:"adjacency list", zh:"邻接表"},
+  {c:10, en:"degree sequence", zh:"度序列"},
+  {c:10, en:"Euler path", zh:"欧拉路径"},
+  {c:10, en:"Hamiltonian path", zh:"哈密顿路径"},
+  {c:10, en:"tree traversal", zh:"树遍历"},
+
+  {c:11, en:"best case", zh:"最好情况"},
+  {c:11, en:"average case", zh:"平均情况"},
+  {c:11, en:"quadratic time", zh:"平方时间"},
+  {c:11, en:"linear time", zh:"线性时间"},
+
+  {c:12, en:"finite language", zh:"有限语言"},
+  {c:12, en:"infinite language", zh:"无限语言"},
+  {c:12, en:"state diagram", zh:"状态图"},
+  {c:12, en:"language accepted by an automaton", zh:"自动机接受的语言"}
+];
+
+/* ============================================================
+   同型练习：与例题一一对应
+   ============================================================ */
+function practiceHTML(x){
+  const p = PRACTICE[x.title];
+  if(!p) return "";
+  return `<div class="practice">
+    <p class="label">Practice · 同型练习</p>
+    <p class="p-q">${esc(p.q)}</p>
+    <details><summary>查看答案 Show answer</summary><p class="p-a">${esc(p.a)}</p></details>
+  </div>`;
+}
+
+const PRACTICE = {
+  "Deciding whether a relation is a function": {
+    q:"Let A = {1, 2, 3} and B = {x, y}. Define R = {(1, x), (2, y), (3, x)}. Is R a function from A to B? Give its range.",
+    a:"Yes — each of 1, 2, 3 appears exactly once as a first coordinate. The range is {x, y}."
+  },
+  "Proving a logical equivalence with a truth table": {
+    q:"Use a truth table to show that p ∨ (p ∧ q) ≡ p.",
+    a:"When q is T, p ∧ q = p, so p ∨ p = p; when q is F, p ∧ q = F, so p ∨ F = p. Both rows give p, hence the equivalence."
+  },
+  "Negating a quantified statement": {
+    q:"Negate: ∃x ∈ ℤ such that x² = 2.",
+    a:"∀x ∈ ℤ, x² ≠ 2. (No integer squares to 2, so the original is false and the negation is true.)"
+  },
+  "Direct proof: the square of an odd integer is odd": {
+    q:"Prove that if n is even then n² + 2n is even.",
+    a:"Write n = 2k. Then n² + 2n = 4k² + 4k = 2(2k² + 2k), which is even. ∎"
+  },
+  "Proof by induction: sum of the first n positive integers": {
+    q:"Prove by induction that 1 + 3 + 5 + ⋯ + (2n − 1) = n².",
+    a:"Base: n = 1 gives 1 = 1². Step: adding 2k + 1 to k² gives k² + 2k + 1 = (k + 1)². ∎"
+  },
+  "Proving a distributive law with the element method": {
+    q:"Prove that A ∪ (A ∩ B) = A.",
+    a:"If x ∈ A ∪ (A ∩ B), then x ∈ A or x ∈ A ∩ B; in both cases x ∈ A. Conversely A ⊆ A ∪ (A ∩ B) is immediate."
+  },
+  "Showing a function is a bijection and finding its inverse": {
+    q:"Show that f(x) = 2x − 7 is a bijection on ℝ and find f⁻¹.",
+    a:"f(a) = f(b) gives 2a − 7 = 2b − 7, so a = b. For any y, x = (y + 7)/2 satisfies f(x) = y. Hence f⁻¹(y) = (y + 7)/2."
+  },
+  "Solving a linear congruence": {
+    q:"Solve 5x ≡ 3 (mod 11).",
+    a:"5 · 9 = 45 ≡ 1 (mod 11), so 5⁻¹ ≡ 9. Multiply: x ≡ 27 ≡ 5 (mod 11)."
+  },
+  "Counting with combinations and the addition rule": {
+    q:"From 6 boys and 4 girls, how many committees of 3 contain at most one girl?",
+    a:"C(6,3) + C(4,1)C(6,2) = 20 + 60 = 80."
+  },
+  "Deciding whether an Euler circuit exists": {
+    q:"A connected graph has degrees 1, 2, 2, 3. Does it have an Euler circuit? An Euler path?",
+    a:"Two odd-degree vertices, so no Euler circuit. An Euler path exists precisely because exactly two vertices have odd degree."
+  },
+  "Proving a Big-O estimate": {
+    q:"Show that 5n³ + 2n² + 7 is O(n³).",
+    a:"For n ≥ 1, 5n³ + 2n² + 7 ≤ 5n³ + 2n³ + 7n³ = 14n³, so C = 14, n₀ = 1."
+  },
+  "Designing a DFA for strings ending in 01": {
+    q:"Design a DFA over {0, 1} accepting exactly the strings that end in 11.",
+    a:"States: s₀ (nothing matched), s₁ (last symbol 1), s₂ (last two are 11, accepting). Transitions: s₀:0→s₀,1→s₁; s₁:0→s₀,1→s₂; s₂:0→s₀,1→s₂."
+  },
+  "Counting the elements of a Cartesian product": {
+    q:"Let A = {a, b} and B = {1, 2, 3}. List B × A and count its elements.",
+    a:"{(1,a),(1,b),(2,a),(2,b),(3,a),(3,b)} — 6 elements, equal to 3 × 2."
+  },
+  "Finding the degree of every vertex": {
+    q:"A graph has a loop at v₁ and edges {v₁,v₂}, {v₂,v₃}. Find the degrees.",
+    a:"The loop contributes 2 to deg(v₁), which also meets {v₁,v₂}, so deg(v₁) = 3; deg(v₂) = 2; deg(v₃) = 1."
+  },
+  "Writing the converse, inverse and contrapositive": {
+    q:"For “If x > 3 then x² > 9”, write the contrapositive and say whether it is true.",
+    a:"Contrapositive: “If x² ≤ 9 then x ≤ 3”, which is true and equivalent to the original."
+  },
+  "Testing an argument with modus tollens": {
+    q:"Is this valid? “If a number is prime then it is odd. 2 is not odd. Therefore 2 is not prime.”",
+    a:"The form is modus tollens (p → q, ¬q ∴ ¬p), so the argument is valid even though the first premise is false."
+  },
+  "Translating an English sentence into a quantified statement": {
+    q:"Translate: “Every student has taken some mathematics course.”",
+    a:"∀x (S(x) → ∃y (M(y) ∧ T(x, y))), with S student, M mathematics course, T has taken."
+  },
+  "Evaluating a quantified statement over a finite domain": {
+    q:"Over D = {2, 4, 6}, is ∀x (x is even → x > 3) true?",
+    a:"No — 2 is even but not greater than 3, so the universal statement is false."
+  },
+  "Direct proof: the product of consecutive integers is even": {
+    q:"Prove that the product of any three consecutive integers is divisible by 6.",
+    a:"One of them is even (factor 2) and one is a multiple of 3 (factor 3); since 2 and 3 are coprime, 6 divides the product."
+  },
+  "Proof by contradiction: √2 is irrational": {
+    q:"Prove by contradiction that √3 is irrational.",
+    a:"Suppose √3 = a/b in lowest terms. Then 3b² = a², so 3 | a, say a = 3k; substituting gives b² = 3k², so 3 | b — contradicting lowest terms."
+  },
+  "Induction with an inequality": {
+    q:"Prove that 3ⁿ > n³ for all n ≥ 4.",
+    a:"Base n = 4: 81 > 64. Step: 3ᵏ⁺¹ = 3 · 3ᵏ > 3k³, and 3k³ ≥ (k + 1)³ for k ≥ 4, so the inequality carries over."
+  },
+  "Solving a recurrence by iteration": {
+    q:"Solve aₙ = aₙ₋₁ + 3 with a₀ = 2.",
+    a:"Iterating gives aₙ = 2 + 3n; check a₀ = 2 and aₙ₋₁ + 3 = 2 + 3(n − 1) + 3 = 2 + 3n."
+  },
+  "Proving a set difference identity": {
+    q:"Prove that (A ∪ B) − B = A − B.",
+    a:"x ∈ (A ∪ B) − B means (x ∈ A or x ∈ B) and x ∉ B, which reduces to x ∈ A and x ∉ B, i.e. x ∈ A − B."
+  },
+  "Proving that a power set has 2ⁿ elements": {
+    q:"How many subsets does a 6-element set have, and how many are proper?",
+    a:"2⁶ = 64 subsets in total; excluding the set itself, 63 proper subsets."
+  },
+  "Testing injectivity and surjectivity": {
+    q:"Is f: ℝ → ℝ, f(x) = x³ one-to-one? Onto?",
+    a:"One-to-one: a³ = b³ implies a = b. Onto: for any y, x = ∛y is real. So f is a bijection."
+  },
+  "Showing a set is countably infinite": {
+    q:"Show that the set of integers ℤ is countably infinite.",
+    a:"List 0, 1, −1, 2, −2, …; the map sending n to this list is a bijection from ℤ⁺, so ℤ is countably infinite."
+  },
+  "Proving that congruence modulo 5 is an equivalence relation": {
+    q:"Show that congruence modulo 7 is an equivalence relation and state its classes.",
+    a:"Reflexive, symmetric and transitive follow from 7 | (a − b). The classes are [0], [1], …, [6]."
+  },
+  "Checking whether divisibility is a partial order": {
+    q:"On subsets of a set, is ⊆ a partial order? Is it total?",
+    a:"Yes to partial order (reflexive, antisymmetric, transitive). Not total: {1} and {2} are incomparable."
+  },
+  "A pigeonhole argument": {
+    q:"Show that among any 5 integers, two have the same remainder modulo 4.",
+    a:"There are 4 possible remainders but 5 integers, so by the pigeonhole principle two share a remainder."
+  },
+  "Computing a probability with a finite sample space": {
+    q:"A fair coin is tossed three times. What is the probability of exactly two heads?",
+    a:"There are 2³ = 8 equally likely outcomes and C(3,2) = 3 with exactly two heads, so P = 3/8."
+  },
+  "Proving the edge count of a tree": {
+    q:"A tree has 12 vertices. How many edges does it have, and why?",
+    a:"11 edges, because every tree with n vertices has exactly n − 1 edges."
+  },
+  "Running Dijkstra's algorithm on a small graph": {
+    q:"With edges A–B (2), B–C (3), A–C (7), C–D (1), find the shortest distance from A to D.",
+    a:"A→B = 2, A→C = min(7, 5) = 5, A→D = 5 + 1 = 6. The shortest distance is 6."
+  },
+  "Proving a Big-Theta bound": {
+    q:"Show that 4n³ − 2n is Θ(n³).",
+    a:"For n ≥ 1, 4n³ − 2n ≤ 4n³, so it is O(n³); and 4n³ − 2n ≥ 2n³, so it is Ω(n³). Hence Θ(n³)."
+  },
+  "Analyzing a halving loop": {
+    q:"How many iterations does while (n > 0) { n = ⌊n/3⌋; } perform for n = 81?",
+    a:"The values are 81, 27, 9, 3, 1, 0 — six iterations, consistent with log₃ n + 1."
+  },
+  "Writing a regular expression for a simple language": {
+    q:"Give a regular expression for all strings over {0,1} that begin with 1 and end with 0.",
+    a:"1 (0|1)* 0 — a leading 1, any middle part, and a final 0."
+  },
+  "Designing a DFA for strings with an even number of 0s": {
+    q:"Design a DFA accepting strings with an odd number of 1s.",
+    a:"Two states: s₀ (even, start, rejecting) and s₁ (odd, accepting). Reading 1 toggles the state; reading 0 stays."
+  }
+};
+
+/* ============================================================
+   主题分组（术语表用）
+   ============================================================ */
+const GROUPS = [
+  {id:"logic",    zh:"逻辑与命题",   chs:[2, 3]},
+  {id:"proof",    zh:"证明与数论",   chs:[4, 5]},
+  {id:"sets",     zh:"集合与函数",   chs:[1, 6, 7]},
+  {id:"relations",zh:"关系",         chs:[8]},
+  {id:"counting", zh:"计数与概率",   chs:[9]},
+  {id:"graphs",   zh:"图与树",       chs:[10]},
+  {id:"efficiency",zh:"算法效率",    chs:[11]},
+  {id:"automata", zh:"自动机",       chs:[12]}
+];
+
+/* ============================================================
+   易错点：每章 5 条
+   ============================================================ */
+const MISTAKES = [
+  {c:1, en:"Confusing ⊂ with ⊆: A ⊂ B excludes the case A = B, while A ⊆ B allows it.", zh:"混淆<b>真子集</b>与<b>子集</b>：A ⊂ B 排除 A = B 的情形，A ⊆ B 允许相等。"},
+  {c:1, en:"Mixing up an element with a set that contains it: 1 ∈ {1}, but {1} ≠ 1.", zh:"把元素与含它的集合混为一谈：1 ∈ {1} 成立，但 {1} 不等于 1。"},
+  {c:1, en:"Thinking the empty set is not a subset of a set — ∅ is a subset of every set, including itself.", zh:"误以为空集不是子集；实际上 ∅ 是任何集合的子集，包括自身。"},
+  {c:1, en:"Treating ordered pairs as sets: (1, 2) ≠ (2, 1), while {1, 2} = {2, 1}.", zh:"把有序对当普通集合：(1, 2) ≠ (2, 1)，而 {1, 2} = {2, 1}。"},
+  {c:1, en:"Allowing one input to have two outputs when checking a function definition.", zh:"判断函数时允许一个输入对应两个输出，违反「每个元素恰有一个像」。"},
+
+  {c:2, en:"Reading p → q as causation. The conditional is defined by truth values; a false antecedent makes it true.", zh:"把 p → q 当成因果关系；条件命题只由真值定义，前件为假时整个命题为真。"},
+  {c:2, en:"Assuming the converse has the same truth value as the original statement.", zh:"误以为<b>逆命题</b>与原命题同真同假，实际上二者可以一真一假。"},
+  {c:2, en:"Negating p → q as ¬p → ¬q instead of p ∧ ¬q.", zh:"把条件命题的否定写成 ¬p → ¬q；正确形式是 p ∧ ¬q。"},
+  {c:2, en:"Mixing inclusive or with exclusive or, which changes the truth table.", zh:"混用相容或与<b>异或</b>，两者真值表不同，会直接改变结论。"},
+  {c:2, en:"Building a truth table with too few rows; n variables require 2ⁿ rows.", zh:"真值表行数不足；n 个命题变量必须列出 2ⁿ 行。"},
+
+  {c:3, en:"Negating ∀x P(x) as ∀x ¬P(x) instead of ∃x ¬P(x).", zh:"否定全称命题时忘记换量词；¬∀x P(x) 应为 ∃x ¬P(x)。"},
+  {c:3, en:"Translating “all A are B” as ∀x (A(x) ∧ B(x)) instead of A(x) → B(x).", zh:"把「所有 A 都是 B」写成合取；正确形式是 ∀x (A(x) → B(x))。"},
+  {c:3, en:"Ignoring vacuous truth when the domain has no elements satisfying the hypothesis.", zh:"忽略<b>空真</b>：论域中无元素满足前件时，全称条件命题仍为真。"},
+  {c:3, en:"Swapping quantifier order in ∀x ∃y and ∃y ∀x, which changes the meaning.", zh:"随意交换量词顺序；∀x ∃y 与 ∃y ∀x 含义不同。"},
+  {c:3, en:"Pairing ∃ with → instead of ∧: “some A is B” must use ∃x (A(x) ∧ B(x)).", zh:"存在命题误用蕴含；「有些 A 是 B」应写成 ∃x (A(x) ∧ B(x))。"},
+
+  {c:4, en:"Circular reasoning: using the statement to be proved somewhere in the proof.", zh:"<b>循环论证</b>：在证明过程中直接使用了待证的结论。"},
+  {c:4, en:"In a proof by contradiction, assuming the conclusion instead of its negation.", zh:"反证法假设错误；应假设结论的<b>否定</b>，而非结论本身。"},
+  {c:4, en:"Proving a universal statement with examples; one instance never proves “for all”.", zh:"用个别例子证明全称命题；举例不能代替「对所有」的证明。"},
+  {c:4, en:"Writing divisibility as a fraction: a | b is a relation, not the number a/b.", zh:"把整除写成除法；a | b 是命题关系，不是数值 a/b。"},
+  {c:4, en:"Forgetting d > 0 in the quotient-remainder theorem and losing uniqueness.", zh:"忽略商余定理中 d > 0 的条件，导致商与余数不唯一。"},
+
+  {c:5, en:"Skipping the base case; an induction without a base proves nothing.", zh:"只做归纳步不验证<b>基础情形</b>，整个归纳证明不成立。"},
+  {c:5, en:"Never using the inductive hypothesis, so the step is not actually induction.", zh:"归纳步中未使用<b>归纳假设</b>，说明这不是真正的归纳证明。"},
+  {c:5, en:"Confusing strong induction with ordinary induction and assuming more than allowed.", zh:"混淆强归纳与普通归纳，假设了超出允许范围的情形。"},
+  {c:5, en:"Solving a recurrence without checking that the closed form satisfies the initial conditions.", zh:"求出通项后不验证初始条件，可能得到偏移的解。"},
+  {c:5, en:"Substituting k + 1 carelessly and changing the meaning of the variable mid-proof.", zh:"代入 k + 1 时随意改变变量含义，导致归纳步推错。"},
+
+  {c:6, en:"Proving only one inclusion in an element-method proof of set equality.", zh:"用元素法证集合相等时只证了一个方向的包含。"},
+  {c:6, en:"Confusing ∈ (membership) with ⊆ (inclusion): a ∈ A and {a} ⊆ A are different claims.", zh:"混淆属于 ∈ 与包含 ⊆：a ∈ A 与 {a} ⊆ A 是不同命题。"},
+  {c:6, en:"Applying distributivity in the wrong direction or with the wrong operator.", zh:"分配律方向或运算符用错，例如把 ∪ 与 ∩ 对调。"},
+  {c:6, en:"Assuming A − B = B − A; set difference is not commutative.", zh:"误以为 A − B = B − A；差集不满足交换律。"},
+  {c:6, en:"Counting the power set as n elements instead of 2ⁿ subsets.", zh:"把幂集元素个数算成 n；含 n 个元素的集合有 2ⁿ 个子集。"},
+
+  {c:7, en:"Reversing the definitions of one-to-one and onto.", zh:"把<b>单射</b>与<b>满射</b>的定义弄反：单射看像是否唯一，满射看陪域是否取满。"},
+  {c:7, en:"Assuming every function has an inverse; only bijections do.", zh:"误以为所有函数都有反函数；只有<b>双射</b>才有。"},
+  {c:7, en:"Writing composition in the wrong order: (g ∘ f)(x) = g(f(x)), f first.", zh:"复合顺序写反；(g ∘ f)(x) = g(f(x))，先作用 f。"},
+  {c:7, en:"Confusing the range with the co-domain; the range may be a proper subset.", zh:"混淆<b>值域</b>与<b>陪域</b>；值域可能只是陪域的真子集。"},
+  {c:7, en:"Applying facts about finite sets to infinite ones, where injective no longer implies surjective.", zh:"把有限集的结论套到无限集；无限集上单射不再蕴含满射。"},
+
+  {c:8, en:"Believing symmetry plus transitivity implies reflexivity; a relation can fail to be reflexive.", zh:"误以为对称加传递就能推出自反；反例很容易构造。"},
+  {c:8, en:"Forming equivalence classes that overlap; classes must be disjoint and cover the set.", zh:"等价类必须互不相交且覆盖全集，不能重叠。"},
+  {c:8, en:"Dividing in modular arithmetic without a modular inverse.", zh:"模运算中直接做除法；只有当除数与模数互质时才可用逆元。"},
+  {c:8, en:"Treating a partial order as a total order; incomparable elements may exist.", zh:"把偏序当全序；偏序中允许存在不可比较的元素。"},
+  {c:8, en:"Drawing transitive edges in a Hasse diagram, which is meant to omit them.", zh:"哈斯图应省略由传递性推出的边，画出来会造成冗余和误读。"},
+
+  {c:9, en:"Using the addition rule on overlapping events without subtracting the intersection.", zh:"对非互斥事件直接用加法；必须减去交集的重复计数。"},
+  {c:9, en:"Confusing permutations with combinations: order matters only in permutations.", zh:"混淆排列与组合；只有排列考虑顺序。"},
+  {c:9, en:"Forgetting the convention 0! = 1, which breaks binomial coefficient formulas.", zh:"忘记约定 0! = 1，导致组合数公式在边界处出错。"},
+  {c:9, en:"Confusing independence with mutual exclusivity; exclusive events are usually dependent.", zh:"混淆独立与互斥；互斥事件通常并不独立。"},
+  {c:9, en:"Reversing conditional probability: P(A|B) is not P(B|A).", zh:"把条件概率方向写反；P(A|B) 与 P(B|A) 一般不同。"},
+
+  {c:10, en:"Confusing an Euler circuit (every edge once) with a Hamiltonian circuit (every vertex once).", zh:"混淆欧拉回路（每条边一次）与哈密顿回路（每个顶点一次）。"},
+  {c:10, en:"Assuming every connected graph has an Euler circuit; all degrees must be even.", zh:"误以为连通图就有欧拉回路；还需所有顶点度数为偶。"},
+  {c:10, en:"Thinking acyclic alone implies a tree; the graph must also be connected.", zh:"以为无圈就是树；树还必须连通。"},
+  {c:10, en:"Misreading powers of the adjacency matrix as paths of length 1 instead of walks of that length.", zh:"误解邻接矩阵幂的含义；Aᵏ 统计长度为 k 的途径数。"},
+  {c:10, en:"Applying Dijkstra's algorithm to a graph with negative edge weights.", zh:"把 Dijkstra 用于含负权边的图，贪心结果会出错。"},
+
+  {c:11, en:"Using O when Θ is meant; O only gives an upper bound.", zh:"该用 Θ 时写 O；大 O 只说明上界，不保证紧。"},
+  {c:11, en:"Keeping lower-order terms after taking Big-O, e.g. writing O(n² + n).", zh:"取大 O 后仍保留低阶项，应化简为 O(n²)。"},
+  {c:11, en:"Claiming 2ⁿ = O(n²); exponential growth eventually dominates every polynomial.", zh:"断言 2ⁿ = O(n²)；指数增长最终超过任何多项式。"},
+  {c:11, en:"Thinking the logarithm base changes the order; all logarithms differ by a constant.", zh:"以为对数底数会改变阶；不同底的对数只差常数因子。"},
+  {c:11, en:"Inferring average-case behaviour from worst-case analysis.", zh:"用最坏情况分析代替平均情况，二者可以相差很大。"},
+
+  {c:12, en:"Misreading the scope of *, which applies only to the immediately preceding expression.", zh:"误解 * 的作用范围，它只作用于紧邻的前一个表达式。"},
+  {c:12, en:"Drawing a DFA with two transitions from one state on the same symbol.", zh:"确定自动机中同一状态对同一符号画出两条出边，破坏确定性。"},
+  {c:12, en:"Confusing the start state with accepting states; they play different roles.", zh:"混淆起始状态与接受状态，二者职责不同但可以是同一个。"},
+  {c:12, en:"Forgetting that the empty string may be accepted when the start state is accepting.", zh:"起始状态同时是接受状态时，空串也会被接受，容易漏判。"},
+  {c:12, en:"Running a nondeterministic automaton as if it were deterministic.", zh:"把非确定自动机当确定自动机逐符号运行，会漏掉分支。"}
+];
+
+/* ============================================================
+   例题：英文题干 + 英文解答步骤 + 中文方法提示
+   ============================================================ */
+const EXAMPLES = [
+  {
+    c:1, s:"1.3",
+    title:"Deciding whether a relation is a function",
+    q:"Let A = {1, 2, 3} and B = {a, b, c}. Define R = {(1, b), (2, b), (3, c)}. Is R a function from A to B? If so, state its domain and range.",
+    steps:[
+      "A relation from A to B is a function iff every element of A appears exactly once as a first coordinate.",
+      "The first coordinates are 1, 2 and 3 — each element of A appears exactly once, so R is a function.",
+      "The image of 1 is b, of 2 is b, and of 3 is c.",
+      "Therefore the domain is {1, 2, 3} and the range is {b, c}.",
+      "Note that b has two preimages (1 and 2); this does not violate the definition of a function."
+    ],
+    hint:"判断函数只看定义域元素是否「每个都有且仅有一个像」，陪域元素被重复对应不影响。"
+  },
+  {
+    c:2, s:"2.1",
+    title:"Proving a logical equivalence with a truth table",
+    q:"Show that ¬(p ∧ q) ≡ ¬p ∨ ¬q.",
+    steps:[
+      "Build a table with one row for each of the four combinations of truth values of p and q.",
+      "Row (T, T): p ∧ q is T, so ¬(p ∧ q) is F; ¬p ∨ ¬q is F ∨ F = F.",
+      "Row (T, F): p ∧ q is F, so ¬(p ∧ q) is T; ¬p ∨ ¬q is F ∨ T = T.",
+      "Row (F, T): p ∧ q is F, so ¬(p ∧ q) is T; ¬p ∨ ¬q is T ∨ F = T.",
+      "Row (F, F): p ∧ q is F, so ¬(p ∧ q) is T; ¬p ∨ ¬q is T ∨ T = T.",
+      "The two columns agree in all four rows, so the statements are logically equivalent."
+    ],
+    hint:"真值表法：列数 = 2ⁿ，逐行比较左右两列，全部相同即逻辑等价。"
+  },
+  {
+    c:3, s:"3.2",
+    title:"Negating a quantified statement",
+    q:"Write a formal and an informal negation of: ∀x ∈ ℝ, if x > 2 then x² > 4.",
+    steps:[
+      "The statement has the form ∀x (P(x) → Q(x)), with P(x): x > 2 and Q(x): x² > 4.",
+      "Negating a universal quantifier gives an existential quantifier: ¬∀x (P(x) → Q(x)) ≡ ∃x ¬(P(x) → Q(x)).",
+      "Use the equivalence ¬(P → Q) ≡ P ∧ ¬Q, so ¬(P(x) → Q(x)) ≡ P(x) ∧ ¬Q(x).",
+      "Therefore the formal negation is: ∃x ∈ ℝ such that x > 2 and x² ≤ 4.",
+      "Informally: there is a real number greater than 2 whose square is at most 4."
+    ],
+    hint:"否定「对所有…若…则…」时：∀ 变 ∃，条件句变「且非后件」。"
+  },
+  {
+    c:4, s:"4.1",
+    title:"Direct proof: the square of an odd integer is odd",
+    q:"Prove that for every integer n, if n is odd then n² is odd.",
+    steps:[
+      "Suppose n is an odd integer. By definition, n = 2k + 1 for some integer k.",
+      "Then n² = (2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1.",
+      "Since k is an integer, 2k² + 2k is an integer; call it m.",
+      "Thus n² = 2m + 1 with m ∈ ℤ, which is the definition of an odd integer.",
+      "Hence if n is odd, n² is odd. ∎"
+    ],
+    hint:"直接证明的套路：按定义设 n = 2k+1，代数变形，再凑回目标定义的形式。"
+  },
+  {
+    c:5, s:"5.2",
+    title:"Proof by induction: sum of the first n positive integers",
+    q:"Prove that 1 + 2 + ⋯ + n = n(n + 1)/2 for every integer n ≥ 1.",
+    steps:[
+      "Base case (n = 1): the left side is 1 and the right side is 1 · 2 / 2 = 1, so P(1) holds.",
+      "Inductive hypothesis: assume 1 + 2 + ⋯ + k = k(k + 1)/2 for some k ≥ 1.",
+      "Inductive step: add k + 1 to both sides: 1 + ⋯ + k + (k + 1) = k(k + 1)/2 + (k + 1).",
+      "Factor the right side: (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2.",
+      "This is exactly the formula with n replaced by k + 1, so P(k + 1) holds.",
+      "By mathematical induction, the formula holds for all n ≥ 1. ∎"
+    ],
+    hint:"归纳三步：验证基础情形、写出归纳假设、把 k+1 项拆成「前 k 项 + 新项」再代入。"
+  },
+  {
+    c:6, s:"6.1",
+    title:"Proving a distributive law with the element method",
+    q:"Prove that A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) for all sets A, B and C.",
+    steps:[
+      "First show A ∩ (B ∪ C) ⊆ (A ∩ B) ∪ (A ∩ C). Let x ∈ A ∩ (B ∪ C).",
+      "Then x ∈ A and x ∈ B ∪ C, so x ∈ B or x ∈ C.",
+      "Case 1: x ∈ B. Together with x ∈ A this gives x ∈ A ∩ B, hence x ∈ (A ∩ B) ∪ (A ∩ C).",
+      "Case 2: x ∈ C. Similarly x ∈ A ∩ C, hence x ∈ (A ∩ B) ∪ (A ∩ C).",
+      "Now show the reverse inclusion. Let x ∈ (A ∩ B) ∪ (A ∩ C).",
+      "Then x ∈ A ∩ B or x ∈ A ∩ C; in either case x ∈ A and x ∈ B ∪ C, so x ∈ A ∩ (B ∪ C).",
+      "Both inclusions hold, therefore the two sets are equal. ∎"
+    ],
+    hint:"元素法证集合相等 = 双向包含证明；遇到并集就分情况讨论。"
+  },
+  {
+    c:7, s:"7.2",
+    title:"Showing a function is a bijection and finding its inverse",
+    q:"Let f: ℝ → ℝ be defined by f(x) = 3x + 5. Show that f is a bijection and find f⁻¹.",
+    steps:[
+      "One-to-one: suppose f(a) = f(b). Then 3a + 5 = 3b + 5, so 3a = 3b and a = b.",
+      "Onto: let y ∈ ℝ be arbitrary. Choose x = (y − 5)/3, which is a real number.",
+      "Then f(x) = 3((y − 5)/3) + 5 = y − 5 + 5 = y, so every y has a preimage.",
+      "Since f is both one-to-one and onto, it is a bijection and has an inverse.",
+      "Solve y = 3x + 5 for x: x = (y − 5)/3, hence f⁻¹(y) = (y − 5)/3."
+    ],
+    hint:"单射设 f(a)=f(b) 推 a=b；满射对任意 y 解出 x；最后交换 x、y 求反函数。"
+  },
+  {
+    c:8, s:"8.4",
+    title:"Solving a linear congruence",
+    q:"Solve 3x ≡ 4 (mod 7).",
+    steps:[
+      "Because gcd(3, 7) = 1, the coefficient 3 has a multiplicative inverse modulo 7.",
+      "Check multiples: 3 · 5 = 15 ≡ 1 (mod 7), so 3⁻¹ ≡ 5 (mod 7).",
+      "Multiply both sides of the congruence by 5: 5 · 3x ≡ 5 · 4 (mod 7).",
+      "The left side becomes x (since 15 ≡ 1), and the right side is 20.",
+      "Reduce 20 modulo 7: 20 = 2 · 7 + 6, so x ≡ 6 (mod 7).",
+      "The solution set is {6 + 7k | k ∈ ℤ}; in {0, …, 6} the unique solution is x = 6."
+    ],
+    hint:"ax ≡ b (mod n) 且 gcd(a,n)=1 时，两边乘 a 的逆元即可解出唯一解。"
+  },
+  {
+    c:9, s:"9.5",
+    title:"Counting with combinations and the addition rule",
+    q:"A committee of 3 is chosen from 5 men and 4 women. How many committees contain at least one woman?",
+    steps:[
+      "Count all committees of 3 from the 9 people: C(9, 3) = 9! / (3! · 6!) = 84.",
+      "Count the complement — committees with no woman, i.e. all 3 chosen from the 5 men: C(5, 3) = 10.",
+      "By the complement rule, committees with at least one woman = 84 − 10 = 74.",
+      "Alternatively, use the addition rule over the cases 1, 2 or 3 women.",
+      "C(4,1)C(5,2) + C(4,2)C(5,1) + C(4,3)C(5,0) = 40 + 30 + 4 = 74, which agrees."
+    ],
+    hint:"「至少一个」优先用补集法：总数减去一个都没有的情况，计算量最小。"
+  },
+  {
+    c:10, s:"10.1",
+    title:"Deciding whether an Euler circuit exists",
+    q:"A connected graph has vertices with degrees 2, 2, 4, 4, 2. Does it have an Euler circuit? Justify your answer.",
+    steps:[
+      "An Euler circuit exists iff the graph is connected and every vertex has even degree.",
+      "The graph is given to be connected, so only the degree condition needs checking.",
+      "The degrees are 2, 2, 4, 4 and 2 — all of them are even.",
+      "Therefore every vertex has even degree and the graph has an Euler circuit.",
+      "A quick consistency check: the degree sum is 14, which equals twice the number of edges, so there are 7 edges."
+    ],
+    hint:"欧拉回路判定只看两点：连通 + 所有顶点度数为偶；缺一不可。"
+  },
+  {
+    c:11, s:"11.2",
+    title:"Proving a Big-O estimate",
+    q:"Show that f(n) = 3n² + 2n + 1 is O(n²).",
+    steps:[
+      "We need constants C > 0 and n₀ such that 3n² + 2n + 1 ≤ C·n² for all n ≥ n₀.",
+      "For n ≥ 1 we have 2n ≤ 2n² and 1 ≤ n².",
+      "Therefore 3n² + 2n + 1 ≤ 3n² + 2n² + n² = 6n².",
+      "Take C = 6 and n₀ = 1; the inequality holds for every n ≥ 1.",
+      "Hence f(n) = O(n²). Since f(n) ≥ 3n², it is also Ω(n²), so f(n) = Θ(n²)."
+    ],
+    hint:"证 O 估计时把低阶项放大成同阶项（2n ≤ 2n²、1 ≤ n²），凑出常数倍。"
+  },
+  {
+    c:12, s:"12.2",
+    title:"Designing a DFA for strings ending in 01",
+    q:"Construct a deterministic finite-state automaton over {0, 1} that accepts exactly the strings ending in 01.",
+    steps:[
+      "Use states that record the longest suffix of the input seen so far that is a prefix of the target 01.",
+      "s₀: no useful suffix (start state, also reached after reading 1 at the start).",
+      "s₁: the last symbol read is 0, so we have matched the first character of 01.",
+      "s₂: the last two symbols are 01 — this is the accepting state.",
+      "Transitions: from s₀, 0 → s₁ and 1 → s₀; from s₁, 0 → s₁ and 1 → s₂; from s₂, 0 → s₁ and 1 → s₀.",
+      "The automaton accepts a string iff processing ends in s₂, i.e. the string ends in 01."
+    ],
+    hint:"设计 DFA 的关键是「状态 = 已匹配的最长前缀」，接受状态对应目标模式完整出现。"
+  },
+  {
+    c:1, s:"1.2",
+    title:"Counting the elements of a Cartesian product",
+    q:"Let A = {1, 2, 3} and B = {x, y}. List A × B and state how many elements it has.",
+    steps:[
+      "The Cartesian product consists of all ordered pairs (a, b) with a ∈ A and b ∈ B.",
+      "Fix a = 1 and vary b: (1, x), (1, y).",
+      "Fix a = 2: (2, x), (2, y); fix a = 3: (3, x), (3, y).",
+      "So A × B = {(1,x), (1,y), (2,x), (2,y), (3,x), (3,y)}.",
+      "The count is |A| · |B| = 3 · 2 = 6, matching the listing."
+    ],
+    hint:"笛卡尔积按「先固定第一个坐标，再遍历第二个」列举，元素个数为两集合大小之积。"
+  },
+  {
+    c:1, s:"1.4",
+    title:"Finding the degree of every vertex",
+    q:"A graph has vertices v₁, v₂, v₃, v₄ and edges {v₁,v₂}, {v₂,v₃}, {v₃,v₄}, {v₄,v₁}, {v₁,v₃}. Find each degree and verify the handshake theorem.",
+    steps:[
+      "Count the edge-ends at each vertex.",
+      "v₁ is incident with {v₁,v₂}, {v₄,v₁} and {v₁,v₃}, so deg(v₁) = 3.",
+      "v₂ is incident with {v₁,v₂} and {v₂,v₃}, so deg(v₂) = 2.",
+      "v₃ is incident with {v₂,v₃}, {v₃,v₄} and {v₁,v₃}, so deg(v₃) = 3; similarly deg(v₄) = 2.",
+      "The degree sum is 3 + 2 + 3 + 2 = 10, which equals 2 × 5 edges, confirming the handshake theorem."
+    ],
+    hint:"度数按边端计数，自环算 2；总和必为边数两倍，可用来验算。"
+  },
+  {
+    c:2, s:"2.2",
+    title:"Writing the converse, inverse and contrapositive",
+    q:"For the statement “If a number is divisible by 4, then it is even”, write the converse, inverse and contrapositive, and give the truth value of each.",
+    steps:[
+      "Let p: a number is divisible by 4, and q: it is even. The original is p → q, which is true.",
+      "Converse q → p: “If a number is even, then it is divisible by 4.” False — 6 is even but not divisible by 4.",
+      "Inverse ¬p → ¬q: “If a number is not divisible by 4, then it is not even.” False — 6 is a counterexample.",
+      "Contrapositive ¬q → ¬p: “If a number is not even, then it is not divisible by 4.” True, and equivalent to the original.",
+      "Only the contrapositive must share the truth value of the original statement."
+    ],
+    hint:"逆命题与否命题同真同假，逆否命题与原命题同真同假；举一个反例即可否定。"
+  },
+  {
+    c:2, s:"2.3",
+    title:"Testing an argument with modus tollens",
+    q:"Determine whether this argument is valid: “If it rained, the ground is wet. The ground is not wet. Therefore it did not rain.”",
+    steps:[
+      "Let p: it rained, q: the ground is wet. The premises are p → q and ¬q, and the conclusion is ¬p.",
+      "This has the form of modus tollens: p → q, ¬q ∴ ¬p.",
+      "Check by contradiction: if p were true, then q would be true by the first premise, contradicting ¬q.",
+      "Hence p must be false, so the conclusion follows necessarily.",
+      "The argument is valid. (It would also be valid even if the premises happened to be false.)"
+    ],
+    hint:"「否定后件」是有效形式；有效性只看形式，不看前提是否真的成立。"
+  },
+  {
+    c:3, s:"3.1",
+    title:"Translating an English sentence into a quantified statement",
+    q:"Let D be the set of all students. Translate: “Some student has visited every country in Europe.”",
+    steps:[
+      "Introduce predicates: S(x): x is a student, C(y): y is a country in Europe, V(x, y): x has visited y.",
+      "The phrase “every country in Europe” signals a universal quantifier over countries.",
+      "The phrase “some student” signals an existential quantifier over students.",
+      "The outer structure is “there exists a student x such that for every European country y, x has visited y”.",
+      "Formally: ∃x ∈ D ( S(x) ∧ ∀y ( C(y) → V(x, y) ) )."
+    ],
+    hint:"「有些 A 满足 B」用 ∃ 加合取；「所有 A 都满足 B」用 ∀ 加蕴含，两者不要混用连接词。"
+  },
+  {
+    c:3, s:"3.2",
+    title:"Evaluating a quantified statement over a finite domain",
+    q:"Let D = {1, 2, 3, 4}. Determine the truth value of ∀x ∈ D, if x is even then x² < 10, and of ∃x ∈ D, x² = 9.",
+    steps:[
+      "For the universal statement, test each even element, since odd elements make the implication vacuously true.",
+      "Even elements are 2 and 4: 2² = 4 < 10 is true; 4² = 16 < 10 is false.",
+      "One false instance makes the universal statement false, so ∀x (even → x² < 10) is false.",
+      "For the existential statement, check whether some element of D squares to 9.",
+      "Since 3 ∈ D and 3² = 9, the existential statement is true."
+    ],
+    hint:"有限论域可逐个验证：全称找一个反例即假，存在找到一个实例即真。"
+  },
+  {
+    c:4, s:"4.1",
+    title:"Direct proof: the product of consecutive integers is even",
+    q:"Prove that for every integer n, n(n + 1) is even.",
+    steps:[
+      "Consider any integer n. Exactly one of n and n + 1 is even, because they are consecutive.",
+      "Case 1: n is even, so n = 2k. Then n(n + 1) = 2k(2k + 1) = 2[k(2k + 1)], which is even.",
+      "Case 2: n is odd, so n + 1 is even and n + 1 = 2m. Then n(n + 1) = n · 2m = 2(nm), which is even.",
+      "Both cases give a product of the form 2 × integer.",
+      "Therefore n(n + 1) is even for every integer n. ∎"
+    ],
+    hint:"涉及奇偶性的命题常按 n 的奇偶分两种情况，分别凑出 2k 的形式。"
+  },
+  {
+    c:4, s:"4.8",
+    title:"Proof by contradiction: √2 is irrational",
+    q:"Prove that √2 is not a rational number.",
+    steps:[
+      "Suppose, for contradiction, that √2 is rational: √2 = a/b with integers a, b and b ≠ 0.",
+      "Reduce the fraction so that a and b have no common factor greater than 1.",
+      "Squaring gives 2b² = a², so a² is even; hence a is even, say a = 2k.",
+      "Substituting gives 2b² = 4k², so b² = 2k², which makes b² even and therefore b even.",
+      "But then a and b share the factor 2, contradicting the assumption that the fraction was reduced.",
+      "The contradiction shows that √2 cannot be rational. ∎"
+    ],
+    hint:"反证无理数的标准套路：设既约分数 → 推出分子分母同偶 → 与既约矛盾。"
+  },
+  {
+    c:5, s:"5.3",
+    title:"Induction with an inequality",
+    q:"Prove that 2ⁿ > n² for every integer n ≥ 5.",
+    steps:[
+      "Base case n = 5: 2⁵ = 32 and 5² = 25, so 32 > 25 holds.",
+      "Inductive hypothesis: assume 2ᵏ > k² for some k ≥ 5.",
+      "Inductive step: 2ᵏ⁺¹ = 2 · 2ᵏ > 2k².",
+      "It remains to show 2k² ≥ (k + 1)², i.e. k² − 2k − 1 ≥ 0.",
+      "For k ≥ 5, k² − 2k − 1 = (k − 1)² − 2 ≥ 16 − 2 > 0, so the inequality holds.",
+      "Thus 2ᵏ⁺¹ > (k + 1)², completing the induction."
+    ],
+    hint:"不等式归纳常需额外引理；这里用 k ≥ 5 保证 2k² ≥ (k+1)²。"
+  },
+  {
+    c:5, s:"5.7",
+    title:"Solving a recurrence by iteration",
+    q:"Solve the recurrence aₙ = 2aₙ₋₁ + 1 for n ≥ 1 with a₀ = 0.",
+    steps:[
+      "Expand successive terms: a₁ = 2a₀ + 1 = 1.",
+      "a₂ = 2a₁ + 1 = 3; a₃ = 2a₂ + 1 = 7; a₄ = 15.",
+      "The pattern is aₙ = 2ⁿ − 1, suggested by 1, 3, 7, 15.",
+      "Verify by substitution: assume aₖ = 2ᵏ − 1. Then aₖ₊₁ = 2(2ᵏ − 1) + 1 = 2ᵏ⁺¹ − 1.",
+      "The base case a₀ = 2⁰ − 1 = 0 holds, so by induction aₙ = 2ⁿ − 1 for all n ≥ 0."
+    ],
+    hint:"迭代法先算前几项找规律，再用归纳验证；本题规律是 2ⁿ − 1。"
+  },
+  {
+    c:6, s:"6.2",
+    title:"Proving a set difference identity",
+    q:"Prove that A − B = A ∩ Bᶜ for all sets A and B.",
+    steps:[
+      "Take an arbitrary element x and prove the two inclusions.",
+      "If x ∈ A − B, then x ∈ A and x ∉ B by definition of set difference.",
+      "The condition x ∉ B means x ∈ Bᶜ, so x ∈ A ∩ Bᶜ.",
+      "Conversely, if x ∈ A ∩ Bᶜ, then x ∈ A and x ∈ Bᶜ, i.e. x ∉ B.",
+      "Hence x ∈ A − B, and the reverse inclusion holds.",
+      "Both inclusions are proved, so A − B = A ∩ Bᶜ. ∎"
+    ],
+    hint:"差集与补集互化：A − B 就是「属于 A 且不属于 B」，即 A ∩ Bᶜ。"
+  },
+  {
+    c:6, s:"6.1",
+    title:"Proving that a power set has 2ⁿ elements",
+    q:"Prove by induction that a set with n elements has exactly 2ⁿ subsets.",
+    steps:[
+      "Base case n = 0: the empty set has only itself as a subset, and 2⁰ = 1.",
+      "Inductive hypothesis: every set with k elements has 2ᵏ subsets.",
+      "Let A have k + 1 elements and pick one element a ∈ A; write A = A′ ∪ {a} with |A′| = k.",
+      "Every subset of A either omits a (a subset of A′) or includes a (S′ ∪ {a} for some S′ ⊆ A′).",
+      "There are 2ᵏ subsets of the first kind and 2ᵏ of the second, giving 2ᵏ + 2ᵏ = 2ᵏ⁺¹ in total.",
+      "By induction, a set with n elements has 2ⁿ subsets. ∎"
+    ],
+    hint:"幂集计数的关键：把子集按「是否含某个固定元素」分成两类，数量相加。"
+  },
+  {
+    c:7, s:"7.2",
+    title:"Testing injectivity and surjectivity",
+    q:"Let f: ℤ → ℤ be defined by f(n) = n². Is f one-to-one? Is f onto?",
+    steps:[
+      "For one-to-one, check whether f(a) = f(b) forces a = b.",
+      "Take a = 2 and b = −2: f(2) = 4 = f(−2), but 2 ≠ −2.",
+      "So f is not one-to-one.",
+      "For onto, ask whether every integer m has a preimage.",
+      "Take m = −1: no integer n satisfies n² = −1, since squares are nonnegative.",
+      "Therefore f is neither one-to-one nor onto."
+    ],
+    hint:"否定单射找两个不同自变量同像；否定满射找一个取不到的值。"
+  },
+  {
+    c:7, s:"7.4",
+    title:"Showing a set is countably infinite",
+    q:"Show that the set of all even nonnegative integers E = {0, 2, 4, 6, …} is countably infinite.",
+    steps:[
+      "A set is countably infinite if there is a bijection from it to the positive integers.",
+      "Define f: ℤ⁺ → E by f(n) = 2(n − 1), listing 0, 2, 4, … in order.",
+      "One-to-one: if 2(a − 1) = 2(b − 1), then a = b.",
+      "Onto: every element of E has the form 2k for some k ≥ 0, and f(k + 1) = 2k.",
+      "Thus f is a bijection, so E is countably infinite."
+    ],
+    hint:"证明可数无限 = 构造与正整数的一一对应；本题用 f(n)=2(n−1)。"
+  },
+  {
+    c:8, s:"8.3",
+    title:"Proving that congruence modulo 5 is an equivalence relation",
+    q:"Show that the relation R on ℤ defined by a R b iff a ≡ b (mod 5) is an equivalence relation.",
+    steps:[
+      "Reflexive: for every integer a, a − a = 0 = 5 · 0, so a ≡ a (mod 5).",
+      "Symmetric: if a ≡ b (mod 5), then 5 | (a − b), so 5 | (b − a) and b ≡ a (mod 5).",
+      "Transitive: if a ≡ b and b ≡ c (mod 5), then 5 | (a − b) and 5 | (b − c).",
+      "Adding gives 5 | (a − c), hence a ≡ c (mod 5).",
+      "All three properties hold, so congruence modulo 5 is an equivalence relation; its classes are the five residue sets."
+    ],
+    hint:"证等价关系逐条验证自反、对称、传递；同余的传递性靠整除的加法封闭性。"
+  },
+  {
+    c:8, s:"8.5",
+    title:"Checking whether divisibility is a partial order",
+    q:"On the positive integers, define a ≤ b iff a | b. Is this a partial order?",
+    steps:[
+      "Reflexive: a | a for every positive integer a, since a = a · 1.",
+      "Antisymmetric: if a | b and b | a, then a = b, because both are positive.",
+      "Transitive: if a | b and b | c, then b = ak and c = bm, so c = a(km) and a | c.",
+      "All three properties hold, so divisibility is a partial order on ℤ⁺.",
+      "It is not a total order: 2 and 3 are incomparable, since neither divides the other."
+    ],
+    hint:"偏序看自反、反对称、传递；再找一个不可比较的元素对，说明不是全序。"
+  },
+  {
+    c:9, s:"9.4",
+    title:"A pigeonhole argument",
+    q:"Show that among any 13 people, at least two were born in the same month.",
+    steps:[
+      "Treat the 12 months as 12 boxes and the 13 people as 13 items.",
+      "Each person is placed in the box corresponding to his or her birth month.",
+      "Since 13 > 12, the pigeonhole principle guarantees that some box contains at least two people.",
+      "Those two people were born in the same month.",
+      "The statement is proved without knowing anyone's actual birthday."
+    ],
+    hint:"抽屉原理的核心是「物品数 > 盒子数」；先想清楚谁是物品、谁是盒子。"
+  },
+  {
+    c:9, s:"9.1",
+    title:"Computing a probability with a finite sample space",
+    q:"Two fair dice are rolled. What is the probability that the sum is 7?",
+    steps:[
+      "The sample space consists of 36 equally likely ordered pairs (i, j) with 1 ≤ i, j ≤ 6.",
+      "List the outcomes with sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1).",
+      "There are 6 favourable outcomes.",
+      "Since all 36 outcomes are equally likely, P(sum = 7) = 6/36 = 1/6.",
+      "The answer is about 0.167."
+    ],
+    hint:"等可能模型下概率 = 有利结果数 ÷ 总结果数；注意有序对与无序对的区别。"
+  },
+  {
+    c:10, s:"10.4",
+    title:"Proving the edge count of a tree",
+    q:"Prove that every tree with n vertices has exactly n − 1 edges.",
+    steps:[
+      "Use induction on n. For n = 1, the tree has no edges, and 1 − 1 = 0.",
+      "Assume every tree with k vertices has k − 1 edges.",
+      "Let T be a tree with k + 1 vertices; every tree with at least two vertices has a leaf v.",
+      "Remove v and its single incident edge to obtain a tree T′ with k vertices.",
+      "By the inductive hypothesis T′ has k − 1 edges, so T has (k − 1) + 1 = k edges.",
+      "Hence a tree with n vertices has n − 1 edges. ∎"
+    ],
+    hint:"树的边数归纳常靠「删去一个叶及其边」把规模降一。"
+  },
+  {
+    c:10, s:"10.6",
+    title:"Running Dijkstra's algorithm on a small graph",
+    q:"Vertices A, B, C, D have edges A–B (1), A–C (4), B–C (2), B–D (5), C–D (1). Find the shortest distance from A to D.",
+    steps:[
+      "Initialize distances: d(A) = 0 and d(B) = d(C) = d(D) = ∞.",
+      "Visit A: update d(B) = 1 and d(C) = 4.",
+      "Visit the unvisited vertex with smallest distance, B: d(C) = min(4, 1 + 2) = 3, d(D) = 1 + 5 = 6.",
+      "Visit C: d(D) = min(6, 3 + 1) = 4.",
+      "Visit D; all vertices are settled.",
+      "The shortest distance from A to D is 4, via A → B → C → D."
+    ],
+    hint:"Dijkstra 每次固定当前距离最小的未访问点，再用它松弛邻居；贪心一旦确定不再更改。"
+  },
+  {
+    c:11, s:"11.2",
+    title:"Proving a Big-Theta bound",
+    q:"Show that f(n) = n² + 3n is Θ(n²).",
+    steps:[
+      "For the upper bound, n² + 3n ≤ n² + 3n² = 4n² for all n ≥ 1, so f(n) = O(n²) with C = 4, n₀ = 1.",
+      "For the lower bound, n² + 3n ≥ n² for all n ≥ 1, so f(n) = Ω(n²) with C = 1, n₀ = 1.",
+      "Since f is both O(n²) and Ω(n²), it is Θ(n²).",
+      "Equivalently, the dominant term is n², and lower-order terms do not change the order.",
+      "Hence f(n) = Θ(n²)."
+    ],
+    hint:"Θ 要同时给上界与下界；正项多项式直接保留最高次项即可。"
+  },
+  {
+    c:11, s:"11.3",
+    title:"Analyzing a halving loop",
+    q:"How many times does the body of the loop execute? while (n > 1) { n = ⌊n/2⌋; }",
+    steps:[
+      "Let n₀ be the initial value; after one iteration the value is at most n₀/2.",
+      "After k iterations the value is at most n₀/2ᵏ.",
+      "The loop stops when n₀/2ᵏ < 2, i.e. 2ᵏ > n₀/2, so k > log₂(n₀/2).",
+      "Therefore the number of iterations is about log₂ n₀.",
+      "The running time is O(log n) — logarithmic in the input value."
+    ],
+    hint:"每次规模减半 → 迭代次数是 log n；这类循环是二分查找复杂度的原型。"
+  },
+  {
+    c:12, s:"12.1",
+    title:"Writing a regular expression for a simple language",
+    q:"Give a regular expression over {0, 1} for all strings that contain exactly one 0.",
+    steps:[
+      "Such a string consists of some number of 1s, then a single 0, then some number of 1s.",
+      "The set of strings of 1s is described by 1*, including the empty string.",
+      "Concatenating the three parts gives 1* 0 1*.",
+      "Every string matched by 1*01* has exactly one 0, and every string with exactly one 0 has this form.",
+      "Therefore the regular expression is 1*01*."
+    ],
+    hint:"正则表达式的构造法：把语言描述成若干片段的连接，每片用 * 表示任意重复。"
+  },
+  {
+    c:12, s:"12.2",
+    title:"Designing a DFA for strings with an even number of 0s",
+    q:"Construct a DFA over {0, 1} that accepts exactly the strings containing an even number of 0s.",
+    steps:[
+      "The only information needed is the parity of the number of 0s read so far.",
+      "Use two states: s₀ for even parity (start and accepting) and s₁ for odd parity.",
+      "Reading a 1 leaves the parity unchanged: s₀ → s₀ and s₁ → s₁.",
+      "Reading a 0 flips the parity: s₀ → s₁ and s₁ → s₀.",
+      "A string is accepted iff processing ends in s₀, i.e. it contains an even number of 0s."
+    ],
+    hint:"奇偶计数类 DFA 只需两个状态：偶态与奇态，读目标字符时互换。"
+  }
+];
+
+/* ============================================================
+   渲染
+   ============================================================ */
+const state = { view:"points", ch:0, q:"", theme:"", tq:"" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const chName = id => (CHAPTERS.find(c => c.id === id) || {}).en || "";
+
+/* 按章节与节号排序，保证扩充条目就位 */
+POINTS.sort((a, b) => a.c - b.c || a.s.localeCompare(b.s, undefined, {numeric:true}));
+TERMS.sort((a, b) => a.c - b.c || a.en.localeCompare(b.en));
+EXAMPLES.sort((a, b) => a.c - b.c || String(a.s).localeCompare(String(b.s), undefined, {numeric:true}));
+
+$("#nPoints").textContent = POINTS.length;
+$("#nMis").textContent = MISTAKES.length;
+$("#nTerms").textContent = TERMS.length;
+$("#nEx").textContent = EXAMPLES.length;
+
+/* 章节筛选 */
+const filters = $("#chFilters");
+filters.innerHTML = `<button class="chip on" data-ch="0">全部 12 章</button>` +
+  CHAPTERS.map(c => `<button class="chip" data-ch="${c.id}">${c.id} · ${esc(c.zh)}</button>`).join("");
+
+filters.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if(!b) return;
+  state.ch = Number(b.dataset.ch);
+  state.theme = "";
+  [...filters.children].forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+
+/* 主题筛选（术语视图内） */
+$("#view").addEventListener("click", e => {
+  const b = e.target.closest(".chip.theme");
+  if(!b) return;
+  state.theme = state.theme === b.dataset.g ? "" : b.dataset.g;
+  state.ch = 0;
+  [...filters.children].forEach((x, i) => x.classList.toggle("on", i === 0));
+  render();
+});
+
+/* Tab */
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab");
+  if(!b) return;
+  state.view = b.dataset.view;
+  [...$("#tabs").children].forEach(x => x.classList.toggle("active", x === b));
+  $("#termSearch").hidden = state.view !== "terms";
+  render();
+});
+
+/* 术语专用搜索（防抖） */
+let tqTimer = 0;
+$("#tq").addEventListener("input", e => {
+  clearTimeout(tqTimer);
+  tqTimer = setTimeout(() => {
+    state.tq = e.target.value.trim().toLowerCase();
+    render();
+  }, 140);
+});
+
+/* 搜索（防抖） */
+let qTimer = 0;
+$("#q").addEventListener("input", e => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => {
+    state.q = e.target.value.trim().toLowerCase();
+    render();
+  }, 160);
+});
+
+function match(text){
+  return !state.q || String(text).toLowerCase().includes(state.q);
+}
+
+function render(){
+  const v = $("#view");
+  const ch = state.ch;
+
+  if(state.view === "points"){
+    const list = POINTS.filter(p => (!ch || p.c === ch) && (match(p.en) || match(p.zh) || match(p.s)));
+    v.innerHTML = list.length ? list.map(p => `
+      <article class="card">
+        <div class="card-head">
+          <span class="sec-no">${p.s}</span>
+          <span class="sec-en">Ch.${p.c} · ${esc(chName(p.c))}</span>
+        </div>
+        <p class="en">${esc(p.en)}</p>
+        <p class="zh">${p.zh}</p>
+      </article>`).join("") : `<p class="empty">没有匹配的知识点</p>`;
+    return;
+  }
+
+  if(state.view === "mistakes"){
+    const list = MISTAKES.filter(m => (!ch || m.c === ch) && (match(m.en) || match(m.zh)));
+    v.innerHTML = list.length ? list.map(m => `
+      <article class="mis">
+        <span class="m-tag">Ch.${m.c} · ${esc(chName(m.c))}</span>
+        <p class="en">${esc(m.en)}</p>
+        <p class="zh">${m.zh}</p>
+      </article>`).join("") : `<p class="empty">没有匹配的易错点</p>`;
+    return;
+  }
+
+  if(state.view === "terms"){
+    const g = GROUPS.find(x => x.id === state.theme);
+    const inTheme = t => !g || g.chs.includes(t.c);
+    const tq = state.tq;
+    const list = TERMS.filter(t => inTheme(t) && (!ch || t.c === ch) &&
+      (match(t.en) || match(t.zh)) &&
+      (!tq || t.en.toLowerCase().includes(tq) || t.zh.toLowerCase().includes(tq)));
+    $("#tqCount").textContent = list.length + " / " + TERMS.length;
+    const themeRow = `<div class="theme-row">` +
+      `<button class="chip theme ${!state.theme ? "on" : ""}" data-g="">全部主题</button>` +
+      GROUPS.map(x => `<button class="chip theme ${state.theme === x.id ? "on" : ""}" data-g="${x.id}">${esc(x.zh)}</button>`).join("") +
+      `</div>`;
+    v.innerHTML = themeRow + (list.length ? `<div class="term-grid">` + list.map(t => `
+      <div class="term">
+        <div class="term-en">${esc(t.en)}</div>
+        <div class="term-zh">${esc(t.zh)}</div>
+        <div class="term-c">Ch.${t.c} · ${esc(chName(t.c))}</div>
+      </div>`).join("") + `</div>` : `<p class="empty">没有匹配的术语</p>`);
+    return;
+  }
+
+  const list = EXAMPLES.filter(x => (!ch || x.c === ch) &&
+    (match(x.title) || match(x.q) || match(x.hint) || x.steps.some(match)));
+  v.innerHTML = list.length ? list.map((x, i) => `
+    <details class="ex" ${i === 0 && state.q ? "open" : ""}>
+      <summary>
+        <div>
+          <div class="ex-title">${esc(x.title)}</div>
+          <div class="term-c">Ch.${x.c} · §${x.s}</div>
+        </div>
+      </summary>
+      <div class="ex-body">
+        <p class="label">Problem</p>
+        <p class="q">${esc(x.q)}</p>
+        <p class="label">Solution</p>
+        <ol class="steps">${x.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+        <div class="hint">解法要点：${x.hint}</div>
+        ${practiceHTML(x)}
+      </div>
+    </details>`).join("") : `<p class="empty">没有匹配的例题</p>`;
+}
+
+/* 主题 */
+const themeBtn = $("#themeBtn");
+const saved = localStorage.getItem("yb-theme");
+if(saved) document.documentElement.dataset.theme = saved;
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("yb-theme", next);
+});
+
+render();
+</script>
+</body>
+</html>
